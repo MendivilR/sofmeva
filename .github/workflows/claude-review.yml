@@ -16,7 +16,7 @@ jobs:
           fetch-depth: 1
       - uses: anthropics/claude-code-action@v1
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          anthropic_api_key: ${{ secrets.SOFMEVA_CLAUDE_API }}
           track_progress: true
           prompt: |
             REPO: ${{ github.repository }}
