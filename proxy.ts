@@ -5,5 +5,5 @@ export default createMiddleware(routing);
 
 export const config = {
   // Everything except /admin, /api, /_next, /_vercel and files with an extension.
-  matcher: ["/((?!admin|api|_next|_vercel|.*\\..*).*)"],
+  matcher: ["/((?!(?:admin|api|_next|_vercel)(?:/|$)|.*\\..*).*)"],
 };

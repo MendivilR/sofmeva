@@ -20,3 +20,9 @@ test("language switcher keeps the current page", async ({ page }) => {
   await page.getByRole("button", { name: "English" }).click();
   await expect(page).toHaveURL(/\/$/);
 });
+
+test("language switcher keeps the query string", async ({ page }) => {
+  await page.goto("/?ref=test");
+  await page.getByRole("button", { name: "Español" }).click();
+  await expect(page).toHaveURL(/\/es\?ref=test$/);
+});
