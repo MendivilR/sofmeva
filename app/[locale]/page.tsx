@@ -1,26 +1,37 @@
-import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { use } from "react";
+import { About } from "@/components/sections/About";
+import { Hero } from "@/components/sections/Hero";
+import { LogoStrip } from "@/components/sections/LogoStrip";
+import { ServicesMarquee } from "@/components/sections/ServicesMarquee";
+import { StatsBand } from "@/components/sections/StatsBand";
+import { mediaUrl, PLACEHOLDERS } from "@/lib/media";
+import { getLogos, getSettings, getStats } from "@/lib/queries";
 
-// Provisional home: a minimal hero so the layout (header, mobile bar) has something to sit on.
-// The real sections arrive in steps 06–07.
-export default function Home({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = use(params);
+export const revalidate = 3600;
+
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   setRequestLocale(locale);
-  const t = useTranslations("hero");
+
+  const [settings, stats, logos] = await Promise.all([getSettings(), getStats(), getLogos()]);
+
+  const posterSrc = mediaUrl(settings?.hero_poster_path, PLACEHOLDERS.heroPoster)!;
+  const videoSrc = mediaUrl(settings?.hero_video_path, PLACEHOLDERS.heroVideo);
 
   return (
     <>
-      <section id="hero" className="flex min-h-svh items-end bg-ink text-cream">
-        <div className="mx-auto w-full max-w-7xl px-5 pt-32 pb-20 md:px-8">
-          <p className="text-sm uppercase tracking-label text-lime">{t("eyebrow")}</p>
-          <h1 className="mt-6 font-display text-3xl md:text-5xl">
-            {t.rich("title", { em: (chunks) => <em className="text-lime">{chunks}</em> })}
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg">{t("subtitle")}</p>
-        </div>
-      </section>
-      <section id="contact" className="min-h-svh bg-cream" />
+      <Hero posterSrc={posterSrc} videoSrc={videoSrc} />
+      <ServicesMarquee />
+      <LogoStrip logos={logos} />
+      <About
+        portraitSrc={mediaUrl(settings?.about_photo_path, PLACEHOLDERS.aboutPortrait)!}
+        resumeHref={mediaUrl(settings?.resume_path)}
+        availableForProjects={settings?.available_for_projects ?? true}
+        availableForWork={settings?.available_for_work ?? true}
+      />
+      <StatsBand stats={stats} />
+      {/* Sections from step 07 onward (services, work, testimonials, contact) go here. */}
+      <section id="contact" className="min-h-[50svh] bg-ink" />
     </>
   );
 }

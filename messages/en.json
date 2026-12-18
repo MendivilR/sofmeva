@@ -25,7 +25,9 @@
     "eyebrow": "Social media marketer & content creator · Brooklyn, NY",
     "title": "Content that <em>stops</em> the scroll.",
     "subtitle": "I create branded videos, graphics and campaigns for beauty and lifestyle brands, in English and Spanish.",
-    "sticker": "7M+ views"
+    "sticker": "7M+ views",
+    "pause": "Pause background video",
+    "play": "Play background video"
   },
   "logos": {
     "title": "Brands I've worked with"
@@ -38,7 +40,8 @@
     "point2": "Fluent in English and Spanish",
     "point3": "Strategy, shooting, editing and design under one roof",
     "availProjects": "Available for freelance projects",
-    "availJobs": "Open to team roles"
+    "availJobs": "Open to team roles",
+    "portraitAlt": "Portrait of Sofia Mendivil"
   },
   "stats": {
     "title": "<em>Numbers that speak.</em>"
