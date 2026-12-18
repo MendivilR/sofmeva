@@ -15,32 +15,42 @@ export type ProjectDetail = ProjectWithCategory & { media: ProjectMedia[] };
 
 const PROJECT_WITH_CATEGORY = "*, category:categories(slug, name_en, name_es)" as const;
 
+/** True when the public Supabase env vars are present. Without them (e.g. CI builds), reads return empty data. */
+export function isSupabaseConfigured(): boolean {
+  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+}
+
 function unwrap<T>(result: { data: T | null; error: { message: string } | null }, what: string): T {
   if (result.error) throw new Error(`Failed to load ${what}: ${result.error.message}`);
   return result.data as T;
 }
 
 export async function getSettings(): Promise<SiteSettings | null> {
+  if (!isSupabaseConfigured()) return null;
   const supabase = createSupabasePublicClient();
   return unwrap(await supabase.from("site_settings").select("*").eq("id", 1).maybeSingle(), "settings");
 }
 
 export async function getStats(): Promise<Stat[]> {
+  if (!isSupabaseConfigured()) return [];
   const supabase = createSupabasePublicClient();
   return unwrap(await supabase.from("stats").select("*").order("sort_order"), "stats");
 }
 
 export async function getServices(): Promise<Service[]> {
+  if (!isSupabaseConfigured()) return [];
   const supabase = createSupabasePublicClient();
   return unwrap(await supabase.from("services").select("*").order("sort_order"), "services");
 }
 
 export async function getCategories(): Promise<Category[]> {
+  if (!isSupabaseConfigured()) return [];
   const supabase = createSupabasePublicClient();
   return unwrap(await supabase.from("categories").select("*").order("sort_order"), "categories");
 }
 
 export async function getFeaturedProjects(limit = 6): Promise<ProjectWithCategory[]> {
+  if (!isSupabaseConfigured()) return [];
   const supabase = createSupabasePublicClient();
   const result = await supabase
     .from("projects")
@@ -53,6 +63,7 @@ export async function getFeaturedProjects(limit = 6): Promise<ProjectWithCategor
 }
 
 export async function getProjects(categorySlug?: string): Promise<ProjectWithCategory[]> {
+  if (!isSupabaseConfigured()) return [];
   const supabase = createSupabasePublicClient();
   let query = supabase
     .from("projects")
@@ -64,6 +75,7 @@ export async function getProjects(categorySlug?: string): Promise<ProjectWithCat
 }
 
 export async function getProjectBySlug(slug: string): Promise<ProjectDetail | null> {
+  if (!isSupabaseConfigured()) return null;
   const supabase = createSupabasePublicClient();
   const result = await supabase
     .from("projects")
@@ -76,11 +88,13 @@ export async function getProjectBySlug(slug: string): Promise<ProjectDetail | nu
 }
 
 export async function getTestimonials(): Promise<Testimonial[]> {
+  if (!isSupabaseConfigured()) return [];
   const supabase = createSupabasePublicClient();
   return unwrap(await supabase.from("testimonials").select("*").order("sort_order"), "testimonials");
 }
 
 export async function getLogos(): Promise<BrandLogo[]> {
+  if (!isSupabaseConfigured()) return [];
   const supabase = createSupabasePublicClient();
   return unwrap(await supabase.from("brand_logos").select("*").order("sort_order"), "logos");
 }
