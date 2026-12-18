@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { formatStatValue, parseStatValue } from "@/lib/counter";
 import { mediaUrl } from "@/lib/media";
 
@@ -19,16 +19,17 @@ describe("parseStatValue (Counter)", () => {
 });
 
 describe("mediaUrl", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   it("keeps local placeholder paths and falls back when empty", () => {
     expect(mediaUrl("/placeholders/a.jpg")).toBe("/placeholders/a.jpg");
     expect(mediaUrl(null, "/fallback.jpg")).toBe("/fallback.jpg");
   });
 
   it("builds public Storage URLs", () => {
-    process.env.NEXT_PUBLIC_SUPABASE_URL = "https://abc.supabase.co";
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://abc.supabase.co");
     expect(mediaUrl("site/hero poster.jpg")).toBe(
       "https://abc.supabase.co/storage/v1/object/public/media/site/hero%20poster.jpg",
     );
-    delete process.env.NEXT_PUBLIC_SUPABASE_URL;
   });
 });

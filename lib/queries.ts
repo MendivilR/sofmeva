@@ -1,4 +1,5 @@
 import "server-only";
+import { FEATURED_LIMIT, selectFeatured } from "./featured";
 import { createSupabasePublicClient } from "./supabase/server";
 import type { Tables } from "./supabase/types";
 
@@ -16,8 +17,15 @@ export type ProjectDetail = ProjectWithCategory & { media: ProjectMedia[] };
 const PROJECT_WITH_CATEGORY = "*, category:categories(slug, name_en, name_es)" as const;
 
 /** True when the public Supabase env vars are present. Without them (e.g. CI builds), reads return empty data. */
+let warned = false;
+
 export function isSupabaseConfigured(): boolean {
-  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+  const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+  if (!configured && !warned && process.env.VERCEL_ENV === "production") {
+    warned = true;
+    console.warn("[sofmeva] Supabase env vars are missing in production: the site renders without content.");
+  }
+  return configured;
 }
 
 function unwrap<T>(result: { data: T | null; error: { message: string } | null }, what: string): T {
@@ -49,7 +57,7 @@ export async function getCategories(): Promise<Category[]> {
   return unwrap(await supabase.from("categories").select("*").order("sort_order"), "categories");
 }
 
-export async function getFeaturedProjects(limit = 6): Promise<ProjectWithCategory[]> {
+export async function getFeaturedProjects(limit = FEATURED_LIMIT): Promise<ProjectWithCategory[]> {
   if (!isSupabaseConfigured()) return [];
   const supabase = createSupabasePublicClient();
   const result = await supabase
@@ -57,9 +65,8 @@ export async function getFeaturedProjects(limit = 6): Promise<ProjectWithCategor
     .select(PROJECT_WITH_CATEGORY)
     .eq("published", true)
     .eq("featured", true)
-    .order("sort_order")
-    .limit(limit);
-  return unwrap(result, "featured projects") as ProjectWithCategory[];
+    .order("sort_order");
+  return selectFeatured(unwrap(result, "featured projects") as ProjectWithCategory[], limit);
 }
 
 export async function getProjects(categorySlug?: string): Promise<ProjectWithCategory[]> {
