@@ -10,7 +10,6 @@ function deliverables(service: Service, locale: Locale): string[] {
 export function ServicesGrid({ services }: { services: Service[] }) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
-  if (services.length === 0) return null;
 
   return (
     <section id="services" aria-labelledby="services-title" className="scroll-mt-20 bg-cream py-24 md:py-32">
@@ -20,6 +19,7 @@ export function ServicesGrid({ services }: { services: Service[] }) {
         </h2>
 
         <ol className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {/* Without services only the note shows, so the #services nav anchor still has a target. */}
           {services.map((service, index) => (
             <li key={service.id} className="flex">
               <article className="flex w-full flex-col rounded-card border-2 border-ink bg-white p-6 md:p-8">
@@ -31,8 +31,8 @@ export function ServicesGrid({ services }: { services: Service[] }) {
                 </h3>
                 <p className="mt-3 text-base text-muted">{pick(service, "description", locale)}</p>
                 <ul className="mt-6 flex flex-wrap gap-2">
-                  {deliverables(service, locale).map((item) => (
-                    <li key={item} className="rounded-pill border border-ink/20 px-3 py-1 text-sm">
+                  {deliverables(service, locale).map((item, i) => (
+                    <li key={`${i}-${item}`} className="rounded-pill border border-ink/20 px-3 py-1 text-sm">
                       {item}
                     </li>
                   ))}

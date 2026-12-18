@@ -16,9 +16,9 @@ export type ProjectDetail = ProjectWithCategory & { media: ProjectMedia[] };
 
 const PROJECT_WITH_CATEGORY = "*, category:categories(slug, name_en, name_es)" as const;
 
-/** True when the public Supabase env vars are present. Without them (e.g. CI builds), reads return empty data. */
 let warned = false;
 
+/** True when the public Supabase env vars are present. Without them (e.g. CI builds), reads return empty data. */
 export function isSupabaseConfigured(): boolean {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
   if (!configured && !warned && process.env.VERCEL_ENV === "production") {
@@ -65,7 +65,8 @@ export async function getFeaturedProjects(limit = FEATURED_LIMIT): Promise<Proje
     .select(PROJECT_WITH_CATEGORY)
     .eq("published", true)
     .eq("featured", true)
-    .order("sort_order");
+    .order("sort_order")
+    .limit(limit);
   return selectFeatured(unwrap(result, "featured projects") as ProjectWithCategory[], limit);
 }
 
