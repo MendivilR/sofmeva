@@ -1,0 +1,123 @@
+{
+  "nav": {
+    "work": "Work",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "cta": {
+    "book": "Book a call",
+    "seeWork": "See my work",
+    "seeAll": "See all work",
+    "resume": "Download résumé"
+  },
+  "lang": {
+    "label": "Language",
+    "en": "English",
+    "es": "Español"
+  },
+  "skip": "Skip to content",
+  "hero": {
+    "eyebrow": "Social media marketer & content creator · Brooklyn, NY",
+    "title": "Content that <em>stops</em> the scroll.",
+    "subtitle": "I create branded videos, graphics and campaigns for beauty and lifestyle brands, in English and Spanish.",
+    "sticker": "7M+ views"
+  },
+  "logos": {
+    "title": "Brands I've worked with"
+  },
+  "about": {
+    "eyebrow": "About me",
+    "title": "Hi, I'm Sofia. I turn brands into stories people <em>watch</em>.",
+    "body": "I'm a bilingual marketer and content creator based in Brooklyn, with roots in Mexico and Orlando. I studied Film at UCF with a minor in Mass Media, and I've created branded videos, graphics and campaign content for YouTube and TikTok that have reached more than 7 million views. I'm detail-obsessed and especially drawn to beauty and lifestyle brands.",
+    "point1": "Film degree, University of Central Florida",
+    "point2": "Fluent in English and Spanish",
+    "point3": "Strategy, shooting, editing and design under one roof",
+    "availProjects": "Available for freelance projects",
+    "availJobs": "Open to team roles"
+  },
+  "stats": {
+    "title": "<em>Numbers that speak.</em>"
+  },
+  "services": {
+    "title": "What I do",
+    "note": "Every project is custom. Let's talk and I'll send you a quote."
+  },
+  "work": {
+    "eyebrow": "Selected work",
+    "title": "Work that gets <em>watched</em>.",
+    "pageTitle": "All work",
+    "pageIntro": "Videos, campaigns, graphics and photos for brands and creators.",
+    "filterAll": "All",
+    "empty": "Nothing here yet. Check back soon.",
+    "endCta": "Like what you see? Let's make yours."
+  },
+  "case": {
+    "client": "Client",
+    "year": "Year",
+    "role": "My role",
+    "platforms": "Platforms",
+    "challenge": "The challenge",
+    "approach": "The approach",
+    "results": "The results",
+    "tools": "Tools",
+    "prev": "Previous project",
+    "next": "Next project",
+    "back": "Back to all work",
+    "cta": "Want results like these?"
+  },
+  "testimonials": {
+    "title": "Kind words"
+  },
+  "contact": {
+    "eyebrow": "Let's work together",
+    "title": "Got a project, or a role on your team?",
+    "subtitle": "Pick the way that's easiest for you. I reply within 24 hours.",
+    "book": "Book a 20-min intro call",
+    "whatsapp": "Message me on WhatsApp",
+    "sms": "Send a text",
+    "email": "Email me",
+    "waPrefill": "Hi Sofia! I found you on sofmeva.com and I'd love to talk about…"
+  },
+  "form": {
+    "name": "Your name",
+    "email": "Email",
+    "company": "Company or brand (optional)",
+    "type": {
+      "label": "I'm reaching out about…",
+      "project": "A project",
+      "job": "A job opportunity",
+      "other": "Something else"
+    },
+    "services": "Services you're interested in",
+    "message": "Tell me about it",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success": "Thank you! Your message is in. I'll get back to you within 24 hours.",
+    "error": "Something went wrong. Please try again or email me directly.",
+    "rateLimited": "Too many messages in a short time. Please try again in a few minutes.",
+    "err": {
+      "required": "This field is required.",
+      "email": "Enter a valid email.",
+      "short": "Please write at least 20 characters."
+    }
+  },
+  "footer": {
+    "tagline": "Content that stops the scroll.",
+    "location": "Based in Brooklyn, NY. Working worldwide.",
+    "rights": "© {year} Sofia Mendivil. All rights reserved."
+  },
+  "notFound": {
+    "title": "This page went off-script.",
+    "cta": "Back home"
+  },
+  "marquee": {
+    "items": [
+      "SOCIAL MEDIA MANAGEMENT",
+      "CONTENT CREATION",
+      "GRAPHIC DESIGN",
+      "PHOTOGRAPHY",
+      "COPYWRITING"
+    ]
+  }
+}
