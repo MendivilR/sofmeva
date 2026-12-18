@@ -1,0 +1,123 @@
+{
+  "nav": {
+    "work": "Trabajo",
+    "services": "Servicios",
+    "about": "Sobre mí",
+    "contact": "Contacto"
+  },
+  "cta": {
+    "book": "Agenda una llamada",
+    "seeWork": "Ver mi trabajo",
+    "seeAll": "Ver todo el trabajo",
+    "resume": "Descargar CV"
+  },
+  "lang": {
+    "label": "Idioma",
+    "en": "English",
+    "es": "Español"
+  },
+  "skip": "Saltar al contenido",
+  "hero": {
+    "eyebrow": "Social media marketer y creadora de contenido · Brooklyn, NY",
+    "title": "Contenido que <em>detiene</em> el scroll.",
+    "subtitle": "Creo videos de marca, gráficos y campañas para marcas de belleza y lifestyle, en inglés y en español.",
+    "sticker": "7M+ vistas"
+  },
+  "logos": {
+    "title": "Marcas con las que he trabajado"
+  },
+  "about": {
+    "eyebrow": "Sobre mí",
+    "title": "Hola, soy Sofia. Convierto marcas en historias que la gente <em>mira</em>.",
+    "body": "Soy marketer bilingüe y creadora de contenido en Brooklyn, con raíces en México y Orlando. Estudié Cine en UCF con minor en Medios Masivos, y he creado videos de marca, gráficos y contenido de campaña para YouTube y TikTok que han superado los 7 millones de vistas. Soy obsesiva con los detalles y me atraen especialmente las marcas de belleza y lifestyle.",
+    "point1": "Licenciatura en Cine, University of Central Florida",
+    "point2": "Inglés y español fluidos",
+    "point3": "Estrategia, grabación, edición y diseño en un solo lugar",
+    "availProjects": "Disponible para proyectos freelance",
+    "availJobs": "Abierta a puestos en equipo"
+  },
+  "stats": {
+    "title": "<em>Números que hablan.</em>"
+  },
+  "services": {
+    "title": "Lo que hago",
+    "note": "Cada proyecto es distinto. Hablemos y te envío una cotización."
+  },
+  "work": {
+    "eyebrow": "Trabajo seleccionado",
+    "title": "Trabajo que se <em>ve</em>.",
+    "pageTitle": "Todo el trabajo",
+    "pageIntro": "Videos, campañas, gráficos y fotos para marcas y creadores.",
+    "filterAll": "Todo",
+    "empty": "Aún no hay nada aquí. Vuelve pronto.",
+    "endCta": "¿Te gusta lo que ves? Hagamos el tuyo."
+  },
+  "case": {
+    "client": "Cliente",
+    "year": "Año",
+    "role": "Mi rol",
+    "platforms": "Plataformas",
+    "challenge": "El reto",
+    "approach": "La estrategia",
+    "results": "Los resultados",
+    "tools": "Herramientas",
+    "prev": "Proyecto anterior",
+    "next": "Siguiente proyecto",
+    "back": "Volver a todo el trabajo",
+    "cta": "¿Quieres resultados así?"
+  },
+  "testimonials": {
+    "title": "Lo que dicen"
+  },
+  "contact": {
+    "eyebrow": "Trabajemos juntos",
+    "title": "¿Tienes un proyecto o un puesto en tu equipo?",
+    "subtitle": "Elige la vía que te sea más fácil. Respondo en menos de 24 horas.",
+    "book": "Agenda una llamada de 20 min",
+    "whatsapp": "Escríbeme por WhatsApp",
+    "sms": "Envíame un SMS",
+    "email": "Escríbeme un email",
+    "waPrefill": "¡Hola Sofia! Te encontré en sofmeva.com y me encantaría hablar sobre…"
+  },
+  "form": {
+    "name": "Tu nombre",
+    "email": "Email",
+    "company": "Empresa o marca (opcional)",
+    "type": {
+      "label": "Te escribo por…",
+      "project": "Un proyecto",
+      "job": "Una oferta de trabajo",
+      "other": "Otra cosa"
+    },
+    "services": "Servicios que te interesan",
+    "message": "Cuéntame",
+    "submit": "Enviar mensaje",
+    "sending": "Enviando…",
+    "success": "¡Gracias! Recibí tu mensaje. Te respondo en menos de 24 horas.",
+    "error": "Algo salió mal. Inténtalo de nuevo o escríbeme directamente.",
+    "rateLimited": "Demasiados mensajes en poco tiempo. Inténtalo de nuevo en unos minutos.",
+    "err": {
+      "required": "Este campo es obligatorio.",
+      "email": "Escribe un email válido.",
+      "short": "Escribe al menos 20 caracteres."
+    }
+  },
+  "footer": {
+    "tagline": "Contenido que detiene el scroll.",
+    "location": "Desde Brooklyn, NY. Trabajo con todo el mundo.",
+    "rights": "© {year} Sofia Mendivil. Todos los derechos reservados."
+  },
+  "notFound": {
+    "title": "Esta página se salió del guion.",
+    "cta": "Volver al inicio"
+  },
+  "marquee": {
+    "items": [
+      "GESTIÓN DE REDES",
+      "CREACIÓN DE CONTENIDO",
+      "DISEÑO GRÁFICO",
+      "FOTOGRAFÍA",
+      "REDACCIÓN"
+    ]
+  }
+}
