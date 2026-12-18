@@ -14,7 +14,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
   const [isPending, startTransition] = useTransition();
 
   function switchTo(next: Locale) {
-    if (next === locale) return;
+    if (next === locale || isPending) return;
     // Read the query at click time so static pages need no Suspense boundary.
     const query = window.location.search;
     const href = `${pathname}${query}`;
@@ -34,7 +34,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             lang={code}
             aria-current={active ? "true" : undefined}
             aria-label={t(code)}
-            disabled={isPending}
+            aria-disabled={isPending || undefined}
             onClick={() => switchTo(code)}
             className={clsx(
               "min-h-11 min-w-11 cursor-pointer rounded-pill px-3 text-sm font-semibold uppercase tracking-label",
