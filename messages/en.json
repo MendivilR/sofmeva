@@ -3,7 +3,11 @@
     "work": "Work",
     "services": "Services",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "label": "Main",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "home": "Sofia Mendivil, home"
   },
   "cta": {
     "book": "Book a call",
@@ -105,7 +109,8 @@
   "footer": {
     "tagline": "Content that stops the scroll.",
     "location": "Based in Brooklyn, NY. Working worldwide.",
-    "rights": "© {year} Sofia Mendivil. All rights reserved."
+    "rights": "© {year} Sofia Mendivil. All rights reserved.",
+    "social": "Social media"
   },
   "notFound": {
     "title": "This page went off-script.",

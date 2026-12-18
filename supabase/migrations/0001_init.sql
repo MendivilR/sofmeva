@@ -316,8 +316,10 @@ on conflict (id) do update set
   file_size_limit = excluded.file_size_limit,
   allowed_mime_types = excluded.allowed_mime_types;
 
-create policy "media: public read" on storage.objects
-  for select to anon, authenticated using (bucket_id = 'media');
+-- The bucket is public, so /object/public/media/... URLs work without a select policy.
+-- Listing objects is admin-only so drafts are not discoverable.
+create policy "media: admin read" on storage.objects
+  for select to authenticated using (bucket_id = 'media' and public.is_admin());
 create policy "media: admin insert" on storage.objects
   for insert to authenticated with check (bucket_id = 'media' and public.is_admin());
 create policy "media: admin update" on storage.objects

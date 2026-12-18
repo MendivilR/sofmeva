@@ -3,7 +3,11 @@
     "work": "Trabajo",
     "services": "Servicios",
     "about": "Sobre mí",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "label": "Principal",
+    "menuOpen": "Abrir menú",
+    "menuClose": "Cerrar menú",
+    "home": "Sofia Mendivil, inicio"
   },
   "cta": {
     "book": "Agenda una llamada",
@@ -105,7 +109,8 @@
   "footer": {
     "tagline": "Contenido que detiene el scroll.",
     "location": "Desde Brooklyn, NY. Trabajo con todo el mundo.",
-    "rights": "© {year} Sofia Mendivil. Todos los derechos reservados."
+    "rights": "© {year} Sofia Mendivil. Todos los derechos reservados.",
+    "social": "Redes sociales"
   },
   "notFound": {
     "title": "Esta página se salió del guion.",
