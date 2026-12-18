@@ -46,4 +46,4 @@ jobs:
             --override-name auth.service_role_key=SUPABASE_TEST_SERVICE_ROLE_KEY)"
           export SUPABASE_TEST_URL SUPABASE_TEST_ANON_KEY SUPABASE_TEST_SERVICE_ROLE_KEY
           test -n "$SUPABASE_TEST_URL"
-          pnpm test -- rls
+          pnpm exec vitest run rls

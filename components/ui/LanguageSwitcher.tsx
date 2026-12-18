@@ -2,11 +2,19 @@
 
 import { clsx } from "clsx";
 import { useLocale, useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 import { useTransition } from "react";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { getPathname, usePathname } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 
-export function LanguageSwitcher({ className }: { className?: string }) {
+export function LanguageSwitcher({
+  className,
+  tone = "light",
+}: {
+  className?: string;
+  /** "light" on cream backgrounds, "dark" on ink backgrounds. */
+  tone?: "light" | "dark";
+}) {
   const t = useTranslations("lang");
   const locale = useLocale();
   const pathname = usePathname();
@@ -17,9 +25,11 @@ export function LanguageSwitcher({ className }: { className?: string }) {
     if (next === locale || isPending) return;
     // Read the query at click time so static pages need no Suspense boundary.
     const query = window.location.search;
-    const href = `${pathname}${query}`;
+    // Build the final URL ourselves ("/" for English, "/es/..." for Spanish) instead of letting
+    // the router go through "/en" and a proxy redirect, which races with link prefetching.
+    const target = `${getPathname({ href: pathname, locale: next })}${query}`;
     startTransition(() => {
-      router.replace(href, { locale: next, scroll: false });
+      router.replace(target, { scroll: false });
     });
   }
 
@@ -39,8 +49,15 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             className={clsx(
               "min-h-11 min-w-11 cursor-pointer rounded-pill px-3 text-sm font-semibold uppercase tracking-label",
               "transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97]",
-              "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink",
-              active ? "bg-ink text-cream" : "text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white",
+              tone === "light" ? "focus-visible:outline-ink" : "focus-visible:outline-cream",
+              "focus-visible:outline-3 focus-visible:outline-offset-3",
+              tone === "light"
+                ? active
+                  ? "bg-ink text-cream"
+                  : "text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white"
+                : active
+                  ? "bg-cream text-ink"
+                  : "text-cream [@media(hover:hover)_and_(pointer:fine)]:hover:underline",
             )}
           >
             {code}
