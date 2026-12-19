@@ -1,47 +1,16 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { run, nextOrder, type DB } from "@/lib/admin/run";
 import { z } from "zod";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { requireAdmin } from "@/lib/admin/access";
-import { aspects, platforms, slugify, required, metric, failure, type Result } from "@/lib/admin/project";
+import { aspects, platforms, slugify, required, metric } from "@/lib/admin/project";
 import { parseEmbed } from "@/lib/embed";
 import { PLACEHOLDERS } from "@/lib/media";
 
-type DB = Awaited<ReturnType<typeof createSupabaseServerClient>>;
 const uuid = z.guid();
 const idsSchema = z.array(uuid).refine(ids => new Set(ids).size === ids.length);
 const optional = z.string().trim().transform(value => value || null);
 const draft = z.object({ title_en: required, summary_en: required });
 const slugError = { ok: false, fieldErrors: { slug: "This slug is already used." } } as const;
-
-async function run<T>(schema: z.ZodType<T>, input: unknown,
-  write: (db: DB, value: T) => Promise<Result | void>): Promise<Result> {
-  const db = await createSupabaseServerClient();
-  await requireAdmin(db);
-  const parsed = schema.safeParse(input);
-  if (!parsed.success) {
-    const fieldErrors: Record<string, string> = {};
-    for (const issue of parsed.error.issues) fieldErrors[issue.path.join(".")] ??= issue.message;
-    return { ok: false, fieldErrors };
-  }
-  try {
-    const result = await write(db, parsed.data);
-    if (result && !result.ok) return result;
-    revalidatePath("/", "layout");
-    return result ?? { ok: true };
-  } catch {
-    return { ok: false, message: failure };
-  }
-}
-
-async function nextOrder(db: DB, projectId?: string) {
-  const query = projectId
-    ? db.from("project_media").select("sort_order").eq("project_id", projectId)
-    : db.from("projects").select("sort_order");
-  const { data } = await query.order("sort_order", { ascending: false }).limit(1).throwOnError();
-  return (data[0]?.sort_order ?? -1) + 1;
-}
 
 export async function createProject(input: unknown) {
   return run(draft, input, async (db, row) => {

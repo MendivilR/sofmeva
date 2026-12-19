@@ -4,12 +4,14 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { failure } from "@/lib/admin/project";
 
 const extensions: Record<string, string> = {
-  "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/svg+xml": "svg", "video/mp4": "mp4"
+  "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/svg+xml": "svg", "video/mp4": "mp4", "application/pdf": "pdf"
 };
-export function MediaUploader({ projectId, label, kind, onUploaded, error, disabled }: {
-  projectId: string; label: string; kind?: "image" | "video"; onUploaded: (path: string) => void; error?: string; disabled?: boolean;
+export function MediaUploader({ folder, label, kind, onUploaded, error, disabled }: {
+  folder: string; label: string; kind?: "image" | "video" | "pdf" | "logo"; onUploaded: (path: string) => void; error?: string; disabled?: boolean;
 }) {
-  const types = Object.keys(extensions).filter(type => !kind || type.startsWith(kind + "/"));
+  const types = Object.keys(extensions).filter(type => kind === "pdf" ? type === "application/pdf" :
+    kind === "logo" ? ["image/svg+xml", "image/png"].includes(type) :
+    type !== "application/pdf" && (!kind || type.startsWith(kind + "/")));
   const [progress, setProgress] = useState<number | null>(null);
   const [problem, setProblem] = useState("");
   const id = useId();
@@ -21,7 +23,7 @@ export function MediaUploader({ projectId, label, kind, onUploaded, error, disab
     try {
       const { data: { session } } = await createSupabaseBrowserClient().auth.getSession();
       if (!session) throw Error();
-      const path = "projects/" + projectId + "/" + crypto.randomUUID() + "." + extensions[file.type];
+      const path = folder + "/" + crypto.randomUUID() + "." + extensions[file.type];
       await new Promise<void>((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.open("POST", process.env.NEXT_PUBLIC_SUPABASE_URL + "/storage/v1/object/media/" + path);

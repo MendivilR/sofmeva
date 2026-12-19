@@ -1,3 +1,4 @@
+import AdminSection from "@/components/admin/AdminSection";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
@@ -16,5 +17,5 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
   if (!user) redirect("/admin/login");
   await requireAdmin(supabase);
 
-  return <AdminShell email={user.email ?? ""}>{children}</AdminShell>;
+  return <AdminShell email={user.email ?? ""}><AdminSection>{children}</AdminSection></AdminShell>;
 }
