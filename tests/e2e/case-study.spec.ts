@@ -14,6 +14,7 @@ test.describe("case gallery", () => {
   const key = process.env.SUPABASE_TEST_SERVICE_ROLE_KEY;
   const db = url && key ? createClient<Database>(url, key) : null;
   const slug = `e2e-case-${randomUUID()}`;
+  const draftSlug = `e2e-draft-${randomUUID()}`;
 
   test.beforeAll(async () => {
     if (!db) return;
@@ -25,6 +26,14 @@ test.describe("case gallery", () => {
       cover_image_path: "/placeholders/hero-poster.jpg",
     }).select("id").single().throwOnError();
 
+    await db.from("projects").insert({
+      slug: draftSlug,
+      title_en: draftSlug,
+      summary_en: draftSlug,
+      published: false,
+      cover_image_path: "/placeholders/hero-poster.jpg",
+    }).throwOnError();
+
     await db.from("project_media").insert({
       project_id: data.id,
       kind: "image",
@@ -33,7 +42,12 @@ test.describe("case gallery", () => {
   });
 
   test.afterAll(async () => {
-    if (db) await db.from("projects").delete().eq("slug", slug).throwOnError();
+    if (db) await db.from("projects").delete().in("slug", [slug, draftSlug]).throwOnError();
+  });
+
+  test("an unpublished project returns 404", async ({ page }) => {
+    test.skip(!db, "Requires SUPABASE_TEST_URL and SUPABASE_TEST_SERVICE_ROLE_KEY.");
+    expect((await page.goto(`/work/${draftSlug}`))?.status()).toBe(404);
   });
 
   test("Escape closes the lightbox and restores thumbnail focus", async ({ page }) => {
