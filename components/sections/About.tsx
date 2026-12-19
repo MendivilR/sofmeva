@@ -1,3 +1,4 @@
+import { TrackedLink } from "@/components/ui/TrackedLink";
 import { PhotoCollage } from "./PhotoCollage";
 import { VideoDialog } from "@/components/ui/VideoDialog";
 import type { AboutPhoto } from "@/lib/queries";
@@ -51,9 +52,9 @@ export function About({
           </div>
 
           {resumeHref ? (
-            <a href={resumeHref} download className={`${buttonClasses({ variant: "secondary", size: "md" })} mt-10`}>
+            <TrackedLink event="resume_download" href={resumeHref} download className={`${buttonClasses({ variant: "secondary", size: "md" })} mt-10`}>
               {t("cta.resume")}
-            </a>
+            </TrackedLink>
           ) : null}
           {intro && <VideoDialog src={intro} poster={poster} />}
         </div>

@@ -11,11 +11,11 @@ import { CaseHeader } from "@/components/work/CaseHeader";
 import { MediaGallery } from "@/components/work/MediaGallery";
 import { MetricsRow } from "@/components/work/MetricsRow";
 import { ProjectPager } from "@/components/work/ProjectPager";
-import { Link } from "@/i18n/navigation";
+import { CalButton } from "@/components/ui/CalButton";
 import type { Locale } from "@/i18n/routing";
 import { pick } from "@/lib/localize";
 import { mediaUrl } from "@/lib/media";
-import { getProjectBySlug, getProjects } from "@/lib/queries";
+import { getProjectBySlug, getProjects, getSettings } from "@/lib/queries";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
@@ -51,7 +51,7 @@ export default async function CasePage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const project = await loadProject(slug);
-  const [projects, t] = await Promise.all([getProjects(), getTranslations()]);
+  const [projects, t, settings] = await Promise.all([getProjects(), getTranslations(), getSettings()]);
   const cover = mediaUrl(project.cover_image_path);
   const video = mediaUrl(project.cover_video_path);
   const mediaStyle = "mx-auto max-h-[80svh] w-full rounded-card bg-ink object-contain";
@@ -82,7 +82,7 @@ export default async function CasePage({ params }: Props) {
         <ProjectPager projects={projects} slug={slug} />
         <section className="text-center">
           <h2 className="mb-6 font-display text-5xl md:text-7xl">{t("case.cta")}</h2>
-          <Link href="/#contact" className={buttonClasses({ size: "lg" })}>{t("cta.book")}</Link>
+          <CalButton calLink={settings?.cal_link} className={buttonClasses({ size: "lg" })}>{t("cta.book")}</CalButton>
         </section>
       </article>
     </div>

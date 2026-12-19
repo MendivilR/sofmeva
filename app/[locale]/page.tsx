@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { splitReels } from "@/lib/reels";
 import { ReelsWall } from "@/components/sections/ReelsWall";
 import { setRequestLocale } from "next-intl/server";
@@ -18,6 +19,8 @@ export const revalidate = 3600;
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  // Playwright updates site_settings after the production build.
+  if (process.env.SUPABASE_TEST_URL) await connection();
 
   const [settings, stats, logos, services, featured, testimonials, reels, photos] = await Promise.all([
     getSettings(),
@@ -36,7 +39,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
-      <Hero reels={hero} posterSrc={posterSrc} videoSrc={videoSrc} />
+      <Hero calLink={settings?.cal_link} reels={hero} posterSrc={posterSrc} videoSrc={videoSrc} />
       <ServicesMarquee />
       <ReelsWall reels={wall} />
       <LogoStrip logos={logos} />
