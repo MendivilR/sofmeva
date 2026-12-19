@@ -67,4 +67,4 @@ test.describe("contact CTAs", () => {
     await expect(page.locator("#hero").getByRole("link", { name: en.cta.book }))
       .toHaveAttribute("href", "#contact");
   });
-}
+});
