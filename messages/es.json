@@ -125,7 +125,10 @@
     "err": {
       "required": "Este campo es obligatorio.",
       "email": "Escribe un email válido.",
-      "short": "Escribe al menos 20 caracteres."
+      "short": "Escribe al menos 20 caracteres.",
+      "name": "Escribe un nombre de entre 2 y 80 caracteres.",
+      "long": "Acorta el texto de este campo.",
+      "services": "Actualiza la página y elige servicios disponibles."
     }
   },
   "footer": {

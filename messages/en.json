@@ -125,7 +125,10 @@
     "err": {
       "required": "This field is required.",
       "email": "Enter a valid email.",
-      "short": "Please write at least 20 characters."
+      "short": "Please write at least 20 characters.",
+      "name": "Enter a name between 2 and 80 characters.",
+      "long": "Please shorten this entry.",
+      "services": "Refresh the page and choose available services."
     }
   },
   "footer": {

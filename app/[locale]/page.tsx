@@ -2,6 +2,7 @@ import { splitReels } from "@/lib/reels";
 import { ReelsWall } from "@/components/sections/ReelsWall";
 import { setRequestLocale } from "next-intl/server";
 import { About } from "@/components/sections/About";
+import { ContactSection } from "@/components/sections/ContactSection";
 import { FeaturedWork } from "@/components/sections/FeaturedWork";
 import { Hero } from "@/components/sections/Hero";
 import { LogoStrip } from "@/components/sections/LogoStrip";
@@ -52,8 +53,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <ServicesList services={services} />
       <FeaturedWork projects={featured} />
       <Testimonials testimonials={testimonials} />
-      {/* Contact section (step 10) replaces this anchor. */}
-      <section id="contact" className="min-h-[50svh] bg-ink" />
+      <ContactSection settings={settings} services={services} />
     </>
   );
 }
