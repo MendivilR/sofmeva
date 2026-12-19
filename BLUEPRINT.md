@@ -109,7 +109,7 @@ Escala (rem): 0.875 · 1 · 1.125 · 1.5 · 2.25 · 3.5 · 5.5 · 8 · 10 (solo 
 - **"Stickers"**: pastillas lima rotadas −4° con texto corto ("7M+ views", "Available for projects").
 - **Video primero**: tarjetas de proyecto con video mudo en loop al hacer hover (desktop) o al entrar en viewport (móvil). Formatos verticales 9:16 respetados.
 - **Movimiento**: entradas con fade + translate 24 px, 400 ms, ease-out; titulares con reveal por línea. Todo respeta `prefers-reduced-motion` (sin animación y videos en pausa con poster).
-- **Fotografía**: retrato de Sofia en about con marco recortado y sticker encima.
+- **Fotografía**: en About, collage tipo scrapbook con las fotos de `about_photos`; si no hay, el retrato (`about_photo_path`) como polaroid única con sticker encima.
 - **Bordes**: radios pequeños (4 px) en tarjetas; botones en pastilla (999 px).
 - **Dirección "Home creativa" (aprobada 2026-12-19, referencia visual: `docs/design/home-creative.jpg`)**: la Home se siente como un feed. Reels reales en marcos de celular, muros de video vertical, collage tipo scrapbook, stickers redondos y rotados, tipografía gigante. Más video que foto, siempre con poster y respetando reduced motion. Los marcos de celular usan radio 34 px y las tarjetas de reel 22 px (excepción al radio de 4 px). Texto blanco sobre video o foto siempre con degradado inferior `ink` para contraste.
 
@@ -219,7 +219,7 @@ sofmeva/
 │  ├─ validation.ts       # esquemas zod
 │  └─ localize.ts         # pick(row, 'title', locale)
 ├─ supabase/
-│  ├─ migrations/0001_init.sql
+│  ├─ migrations/0001_init.sql, 0002_creative_home.sql (paso 07b)
 │  └─ seed.sql
 ├─ tests/ (unit/, e2e/)
 ├─ .github/workflows/ (ci.yml, claude-review.yml)
@@ -307,17 +307,19 @@ Redirecciones: `www.sofmeva.com → sofmeva.com` (301, en Vercel). Slug inexiste
 
 ### 8.1 Home (`/`)
 
+El orden y el contenido de las secciones los fija esta tabla; `docs/design/home-creative.jpg` solo fija el estilo visual (su orden de secciones no aplica).
+
 | # | Sección | Contenido | Fondo |
 |---|---|---|---|
 | 1 | **Header** | Logo-wordmark "Sofia Mendivil", nav (Work, Services, About, Contact), selector EN/ES, botón "Book a call" | Transparente sobre hero → crema al hacer scroll |
-| 2 | **Hero** | Titular gigante, subtítulo, 2 CTAs (Book a call / See my work) a la izquierda; a la derecha `PhoneStack`: hasta 3 reels (`in_hero`) en marcos de celular rotados (−8°, 0°, +7°) con badge de plataforma, `@sofmeva` y caption; sticker redondo "7M+ views" y sticker magenta "EN · ES"; botón pausa/play. Móvil: solo el celular central bajo el titular | Ink |
+| 2 | **Hero** | Titular gigante, subtítulo, 2 CTAs (Book a call / See my work) a la izquierda; a la derecha `PhoneStack`: hasta 3 reels (`in_hero`) en marcos de celular rotados (−8°, 0°, +7°) con badge de plataforma, `@sofmeva` y caption; sticker redondo "7M+ views" y sticker magenta "EN · ES" (texto `white` en negrita: crema sobre magenta no pasa AA en texto pequeño); botón pausa/play. Móvil: solo el celular central bajo el titular | Ink |
 | 3 | **Marquee** | Servicios en mayúsculas desplazándose; banda rotada −1.5° con borde ink y separadores ✦/& en Instrument Serif italic `magenta-deep` | Lima |
 | 3b | **Reels wall** | Titular "Made for the *feed*." + subtítulo; fila horizontal desplazable (scroll-snap, arrastre/teclado) de reels 9:16 en autoplay en viewport, alternando desfase vertical en desktop; cada uno con badge de plataforma y vistas grandes; link al post original si hay `post_url`. Se oculta si no hay reels | Crema |
 | 4 | **Logos** | Tira de logos de marcas (placeholders hasta que lleguen) | Crema |
-| 5 | **About** | Collage scrapbook: hasta 3 `about_photos` como polaroids (marco blanco, cinta lima/magenta, caption en serif italic, rotaciones −5°, +6°, +3°) + sticker; titular, bio, 3 bullets, chips de disponibilidad, "Download résumé" y "Watch my 30-sec intro" (abre `<dialog>` con el video con controles) si hay `intro_video_path` | Crema |
-| 6 | **Stats** | 4 números gigantes en lima con contador animado sobre video de fondo (`hero_video_path` o placeholder) con capa ink 72 %; ningún número desborda su columna | Ink + video |
+| 5 | **About** | Collage scrapbook: hasta 3 `about_photos` como polaroids (si no hay ninguna, el retrato `about_photo_path` como polaroid única) (marco blanco, cinta lima/magenta, caption en serif italic, rotaciones −5°, +6°, +3°) + sticker; titular, bio, 3 bullets, chips de disponibilidad, "Download résumé" y "Watch my 30-sec intro" (abre `<dialog>` con el video con controles) si hay `intro_video_path` | Crema |
+| 6 | **Stats** | 4 números gigantes en lima con contador animado sobre video de fondo (`hero_video_path` o placeholder; en Settings este campo se llama "Background video (hero fallback + stats)") con capa ink 72 %; ningún número desborda su columna | Ink + video |
 | 7 | **Services** | Lista editorial de 5 filas: número serif lima, título enorme, descripción y entregables. Con puntero fino, al hover/focus la fila pasa a Instrument Serif italic lima y aparece flotando un video 9:16 rotado 6° (`preview_video_path`); nota "No fixed prices" al final | Ink |
-| 8 | **Featured work** | Mosaico bento de 12 columnas (hasta 6 `featured`): número gigante 01–06, sticker lima con la primera métrica, título y categoría sobre degradado; al hover círculo magenta "Play" y el video arranca en la tarjeta; botón "See all work". Móvil: una columna | Crema |
+| 8 | **Featured work** | Mosaico bento de 12 columnas (hasta 6 `featured`): número gigante 01–06, sticker lima con la primera métrica, título y categoría sobre degradado; al hover círculo magenta "Play" (texto `white` en negrita) y el video arranca en la tarjeta; botón "See all work". Móvil: una columna | Crema |
 | 9 | **Testimonials** | Carrusel de una cita gigante a la vez (Instrument Serif italic), avatar, botones anterior/siguiente e indicadores; comilla decorativa enorme al fondo. Sin autoplay | Magenta, texto crema |
 | 10 | **Contact** | Titular, 4 vías: Book a call (Cal.com popup), WhatsApp, SMS, Email; formulario a la derecha | Ink |
 | 11 | **Footer** | Wordmark gigante, redes, email, "Based in Brooklyn, NY", © año | Ink |
@@ -420,6 +422,8 @@ ES: `GESTIÓN DE REDES ✦ CREACIÓN DE CONTENIDO ✦ DISEÑO GRÁFICO ✦ FOTOG
 | 05 | Writing / Redacción | Captions, scripts and copy in English and Spanish that sound human and sell. | Captions, guiones y textos en inglés y español que suenan humanos y venden. | Captions, Video scripts, Campaign copy, Translation & transcreation / Captions, Guiones de video, Copy de campaña, Traducción y transcreación |
 
 ### 9.7b Home creativa (paso 07b)
+
+`services.title` ("What I do") se mantiene como eyebrow; `services.heading` es el titular nuevo.
 
 | Clave | EN | ES |
 |---|---|---|
@@ -588,7 +592,7 @@ Placeholders del seed (`is_placeholder = true`, se reemplazan desde el admin):
 | **Categories** | CRUD de categorías del filtro |
 | **Reels** | Subir video + poster, plataforma, vistas, caption bilingüe, link al post, marcar "en el hero" (máx. 3), ordenar, publicar; aviso de placeholders |
 | **About photos** | Subir fotos del collage, caption y alt bilingües, ordenar (máx. 3 se muestran), publicar |
-| **Settings** | Email de contacto, WhatsApp, SMS, link de Cal.com, redes, CV (PDF), video y poster del hero, foto de about, video intro de 30 s y su poster, toggles de disponibilidad |
+| **Settings** | Email de contacto, WhatsApp, SMS, link de Cal.com, redes, CV (PDF), video de fondo (respaldo del hero + Stats) y poster, foto de about (respaldo del collage), video intro de 30 s y su poster, toggles de disponibilidad |
 
 Toda acción: valida con zod → escribe con el cliente autenticado (RLS) → `revalidatePath('/', 'layout')` → toast de confirmación. Errores visibles en el campo correspondiente.
 
@@ -771,7 +775,7 @@ Cada paso = **una tarea de Codex = una rama `codex/step-NN-<slug>` = un PR**. Ca
 | 5 | **Layout público**: `SiteHeader`, `MobileCtaBar`, `SiteFooter`, skip link, `not-found` | WHEN el viewport es < 768 px y se pasa el hero THE SYSTEM SHALL mostrar la barra fija con "Book a call" | `pnpm test:e2e -- layout` |
 | 6 | **Home parte 1**: Hero (video + poster), Marquee, LogoStrip, About, StatsBand, con datos de BD | WHEN `prefers-reduced-motion: reduce` THE SYSTEM SHALL mostrar el poster sin reproducir video y sin animar el marquee | `pnpm test:e2e -- home-hero` |
 | 7 | **Home parte 2**: ServicesGrid, FeaturedWork (máx. 6 `featured`), Testimonials | WHEN hay 8 proyectos `featured` publicados THE SYSTEM SHALL mostrar los 6 primeros por `sort_order` | `pnpm test -- featured && pnpm build` |
-| 7b | **Home creativa** (§3.3, §8.1, §9.7b): migración `0002_creative_home.sql` (`reels`, `about_photos`, columnas nuevas, RLS) y datos placeholder en `seed.sql`, `PhoneStack` en el hero, `ReelsWall`, `ServicesList`, bento en `FeaturedWork`, collage + `VideoDialog` en About, stats sobre video, carrusel de testimonios; e2e con datos en el job de BD del CI | WHEN hay reels publicados THE SYSTEM SHALL mostrar en el hero hasta 3 con `in_hero` (o los 3 primeros si ninguno lo tiene) y el resto en el muro, sin repetir; WHEN `prefers-reduced-motion: reduce` THE SYSTEM SHALL no reproducir ningún video de la Home | `pnpm test -- reels && pnpm test:e2e -- home-creative` |
+| 7b | **Home creativa** (§3.3, §8.1, §9.7b): migración `0002_creative_home.sql` (`reels`, `about_photos`, columnas nuevas, RLS) y datos placeholder en `seed.sql`, `PhoneStack` en el hero, `ReelsWall`, `ServicesList`, bento en `FeaturedWork`, collage + `VideoDialog` en About, stats sobre video, carrusel de testimonios; e2e con datos en el job de BD del CI | WHEN hay reels publicados THE SYSTEM SHALL mostrar en el hero 3 reels: primero los `in_hero` por `sort_order` y, si hay menos de 3, completar con los primeros del resto; el resto va al muro, sin repetir; WHEN `prefers-reduced-motion: reduce` THE SYSTEM SHALL no reproducir ningún video de la Home | `pnpm test -- reels && pnpm test:e2e -- home-creative home-hero` |
 | 8 | **/work**: grid masonry, `CategoryFilter` por query param, `SmartVideo` en tarjetas | WHEN se visita `/work?category=photography` THE SYSTEM SHALL listar solo proyectos de esa categoría y marcar el chip activo | `pnpm test:e2e -- work-filter` |
 | 9 | **/work/[slug]**: cabecera, métricas, bloques, galería, embeds con fachada, lightbox, pager, CTA | WHEN el slug no existe o no está publicado THE SYSTEM SHALL responder 404 | `pnpm test:e2e -- case-study` |
 | 10 | **Contacto**: `ContactForm` + acción (zod, honeypot, trampa de tiempo, rate limit, insert, Resend, emails React Email) + `ContactChannels` | WHEN se envía un formulario válido THE SYSTEM SHALL guardar una fila en `messages` y llamar a Resend 2 veces; WHEN llega el 4.º envío del mismo IP en 10 min THE SYSTEM SHALL responder `rateLimited` sin guardar | `pnpm test -- contact` (Resend mockeado) |
@@ -858,7 +862,7 @@ Verificación: pnpm test -- i18n && pnpm build
 **Paso 04 — Supabase: esquema, RLS, storage, seed**
 ```text
 Paso 04 (§16 fila 4, §6 completa, §12.1).
-- supabase init; supabase/migrations/0001_init.sql con: las 10 tablas de §6.1 (columnas, checks, defaults y FKs exactos), índices, trigger set_updated_at, función is_admin(), RLS habilitado y políticas de §6.2, bucket "media" con límite 50 MB, tipos permitidos y políticas de §6.3.
+- supabase init; supabase/migrations/0001_init.sql con: las 10 tablas de §6.1 que existen en la 0001 (todas menos reels y about_photos, que llegan en la 0002 del paso 07b) (columnas, checks, defaults y FKs exactos), índices, trigger set_updated_at, función is_admin(), RLS habilitado y políticas de §6.2, bucket "media" con límite 50 MB, tipos permitidos y políticas de §6.3.
 - supabase/seed.sql según §6.4 con los textos de §9.6, §9.7 y §9.10.
 - lib/supabase/server.ts (SSR con cookies, @supabase/ssr), browser.ts, admin.ts (service role, import 'server-only'), types.ts generado.
 - lib/queries.ts con lecturas públicas: getSettings, getStats, getServices, getCategories, getFeaturedProjects(limit 6), getProjects(categorySlug?), getProjectBySlug, getTestimonials, getLogos.
@@ -896,15 +900,18 @@ Verificación: pnpm test -- featured && pnpm build
 
 **Paso 07b — Home creativa**
 ```text
-Paso 07b (§16 fila 7b, §3.3 "Home creativa", §6.1 reels/about_photos, §8.1, §9.7b, §10.1 PhoneFrame/VideoDialog, §10.2). Referencia visual obligatoria: docs/design/home-creative.jpg (las notas punteadas numeradas son anotaciones, no se construyen; contact no entra en este paso).
+Paso 07b (§16 fila 7b, §3.3 "Home creativa", §6.1 reels/about_photos, §8.1, §9.7b, §10.1 PhoneFrame/VideoDialog, §10.2). Referencia visual obligatoria: docs/design/home-creative.jpg. Solo fija el estilo: el orden y el contenido de las secciones los manda §8.1 (incluida LogoStrip). Las notas punteadas numeradas son anotaciones, no se construyen; contact no entra en este paso.
 - supabase/migrations/0002_creative_home.sql: tablas reels y about_photos con RLS como §6.2, columnas nuevas en site_settings y services, índices. Los datos placeholder (6 reels, 3 con in_hero; 3 about_photos, published = true, is_placeholder = true) van en supabase/seed.sql, no en la migración, apuntando a public/placeholders/. Regenerar lib/supabase/types.ts. Queries getReels() y getAboutPhotos() en lib/queries.ts.
-- Función pura splitReels(reels) en lib/reels.ts → { hero: máx. 3 (in_hero por sort_order; si ninguno, los 3 primeros), wall: el resto }. tests/unit/reels.test.ts.
+- Función pura splitReels(reels) en lib/reels.ts → { hero: 3 (primero los in_hero por sort_order; si hay menos de 3, se completa con los primeros del resto), wall: el resto, sin repetir }. tests/unit/reels.test.ts cubre 0, 1, 3 y 4 marcados.
 - Componentes y secciones según §8.1 filas 2–9: PhoneFrame, PhoneStack, ReelsWall, ServicesList (reemplaza ServicesGrid), FeaturedWork bento, PhotoCollage + VideoDialog en About, StatsBand sobre video (arregla el desborde de "1.1M+" en 1024–1440 px), Testimonials carrusel. Reutiliza SmartVideo (reduced motion = poster, sin reproducir), HoverVideo, Counter, Sticker.
-- Placeholders: genera en public/placeholders/ 6 posters 9:16 y usa hero-loop.mp4 como video; nada de assets externos.
+- Placeholders: genera en public/placeholders/ 6 posters 9:16 y 3 fotos 4:5 para el collage, y usa hero-loop.mp4 como video; nada de assets externos.
+- Rendimiento: preload="none" en todos los videos menos el celular central del hero; solo se reproduce lo que está en viewport; en móvil, máximo 2 videos reproduciéndose a la vez. El poster del celular central es la imagen LCP (next/image con preload y fetchPriority="high").
+- Contraste: texto pequeño sobre magenta (sticker "EN · ES", círculo "Play") en white negrita.
 - Accesibilidad: el muro es una región con aria-label y foco por teclado; el carrusel tiene botones con aria-label y región aria-live="polite"; VideoDialog con Esc y foco devuelto; texto blanco sobre video con degradado.
-- CI: en el job "Database (RLS)", después de db reset, exporta NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY de `pnpm supabase status -o env`, instala Chromium de Playwright y corre `pnpm build && pnpm test:e2e -- home-creative`.
+- CI: en el job "Database (RLS)", después de db reset, exporta NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY de `pnpm supabase status -o env`, instala Chromium de Playwright y corre `pnpm build && pnpm test:e2e -- home-creative home-hero`.
+- Actualiza tests/e2e/home-hero.spec.ts al hero nuevo: con reduced motion ningún video de PhoneStack se reproduce y el marquee no anima; con movimiento, el botón pausa/play del hero pausa los reels; el poster del celular central lleva fetchpriority="high".
 - tests/e2e/home-creative.spec.ts: con datos del seed, el hero muestra 3 reels y el muro el resto sin repetir; con reducedMotion "reduce" ningún video de la Home está reproduciéndose; el carrusel cambia de cita con el botón Next.
-Verificación: pnpm test -- reels && pnpm test:e2e -- home-creative
+Verificación: pnpm test -- reels && pnpm test:e2e -- home-creative home-hero
 ```
 
 **Paso 08 — /work**
@@ -966,7 +973,7 @@ Verificación: pnpm test:e2e -- admin-projects
 
 **Paso 14 — Admin: resto de pantallas**
 ```text
-Paso 14 (§16 fila 14, §11 filas Dashboard, Messages, Services, Stats, Testimonials, Logos, Categories, Settings).
+Paso 14 (§16 fila 14, §11 filas Dashboard, Messages, Services, Stats, Testimonials, Logos, Reels, About photos, Categories, Settings).
 - Dashboard, bandeja de mensajes (filtros por status y tipo, abrir marca read, Reply by email con mailto, Mark replied, Archive, Delete), CRUD de servicios, stats, testimonios (aviso de placeholder), logos (aviso de placeholder), categorías, Reels (§11), About photos (§11) y Settings (todos los campos de site_settings, subida de CV, video y poster del hero, foto de about, video intro y su poster). Services incluye el video de preview.
 - Misma regla de revalidación y toasts que el paso 13.
 - tests/e2e/admin-content.spec.ts: abrir un mensaje new lo cambia a read; editar un stat se refleja en la Home.
