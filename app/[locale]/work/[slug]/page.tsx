@@ -68,7 +68,7 @@ export default async function CasePage({ params }: Props) {
           <SmartVideo src={video} poster={cover} controls className={mediaStyle} />
         ) : cover && (
           <Image src={cover} alt={pick(project, "title", locale)} width={1600} height={900}
-            sizes="(min-width: 1280px) 1216px, 100vw" className={`h-auto ${mediaStyle}`} />
+            sizes="(min-width: 1280px) 1216px, 100vw" preload className={`h-auto ${mediaStyle}`} />
         )}
         <MetricsRow metrics={project.metrics} />
         <CaseBlocks project={project} />

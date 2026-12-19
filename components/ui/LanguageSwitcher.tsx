@@ -59,8 +59,8 @@ export function LanguageSwitcher({
                   : "text-cream [@media(hover:hover)_and_(pointer:fine)]:hover:underline",
             )}
           >
-            <span aria-hidden="true">{code.toUpperCase()}</span>
-            <span className="sr-only">{t(code)}</span>
+            <span>{code.toUpperCase()}</span>
+            <span className="sr-only">{` (${t(code)})`}</span>
           </button>
         );
       })}
