@@ -1,3 +1,21 @@
+export const defaultOgImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Sofia Mendivil · Social Media Marketer & Content Creator",
+};
+
+export function defaultSocialMetadata() {
+  return {
+    openGraph: {
+      siteName: "Sofia Mendivil",
+      type: "website" as const,
+      images: [defaultOgImage],
+    },
+    twitter: { card: "summary_large_image" as const, images: [defaultOgImage.url] },
+  };
+}
+
 export function siteUrl() {
   return process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") || "https://sofmeva.com";
 }
