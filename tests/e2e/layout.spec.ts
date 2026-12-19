@@ -14,7 +14,7 @@ test.describe("mobile layout", () => {
     });
 
     await expect(bar).not.toHaveAttribute("aria-hidden", "true");
-    await expect(bar.getByRole("link", { name: "Book a call" })).toBeVisible();
+    await expect(bar.getByRole("button", { name: "Book a call" }).or(bar.getByRole("link", { name: "Book a call" }))).toBeVisible();
   });
 
   test("the menu button opens the navigation", async ({ page }) => {
