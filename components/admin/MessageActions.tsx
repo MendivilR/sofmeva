@@ -13,11 +13,11 @@ export function MessageProvider({ children }: { children: ReactNode }) {
   return <Context.Provider value={state}>{children}{state.toast}</Context.Provider>;
 }
 
-export function MessageActions({ id, unread }: { id: string; unread: boolean }) {
+export function MessageActions({ id, title, unread }: { title: string; id: string; unread: boolean }) {
   const router = useRouter();
   const state = useContext(Context);
   const opened = useRef("");
-  const read = useEffectEvent(() => state?.save(() => changeMessage(id, "read")));
+  const read = useEffectEvent(() => state?.save(() => changeMessage(id, "read"), undefined, true));
   useEffect(() => {
     if (unread && opened.current !== id) {
       opened.current = id;
@@ -29,7 +29,7 @@ export function MessageActions({ id, unread }: { id: string; unread: boolean }) 
   return <fieldset disabled={pending} className="flex flex-wrap gap-3">
     <button onClick={() => save(() => changeMessage(id, "replied"))}>Mark replied</button>
     <button onClick={() => save(() => changeMessage(id, "archived"))}>Archive</button>
-    <ConfirmDialog title="Delete this message?" confirm={() =>
+    <ConfirmDialog rowTitle={title} title="Delete this message?" confirm={() =>
       save(() => changeMessage(id, "delete"), () => router.replace("/admin/messages"))} />
   </fieldset>;
 }

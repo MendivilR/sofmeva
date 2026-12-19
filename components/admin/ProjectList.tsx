@@ -20,7 +20,7 @@ export function ProjectList({ projects }: { projects: Item[] }) {
       <h1>Projects</h1><Link href="/admin/projects/new" className="rounded-full bg-lime px-5 py-3">New project</Link>
     </header>
     <fieldset disabled={pending}>
-      <SortableList items={projects} getId={p => p.id} onReorder={ids => save(() => reorderProjects(ids))}
+      <SortableList getTitle={p => p.title_en} items={projects} getId={p => p.id} onReorder={ids => save(() => reorderProjects(ids))}
         renderItem={p => <div className="flex flex-wrap items-center gap-4">
           <Image unoptimized width={72} height={72} className="size-18 rounded-lg object-cover"
             src={mediaUrl(p.cover_image_path) ?? PLACEHOLDERS.heroPoster} alt="" />
@@ -30,7 +30,7 @@ export function ProjectList({ projects }: { projects: Item[] }) {
           {p.featured && <span aria-label="Featured" role="img">★</span>}
           <Link href={"/admin/projects/" + p.id}>Edit</Link>
           <button onClick={() => save(() => duplicateProject(p.id))}>Duplicate</button>
-          <ConfirmDialog title={"Delete " + p.title_en + "?"} confirm={() => save(() => deleteProject(p.id))} />
+          <ConfirmDialog rowTitle={p.title_en} title={"Delete " + p.title_en + "?"} confirm={() => save(() => deleteProject(p.id))} />
         </div>} />
     </fieldset>
     {toast}

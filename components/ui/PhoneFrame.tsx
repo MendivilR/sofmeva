@@ -19,7 +19,7 @@ export function PhoneFrame({ reel, videoSrc, posterSrc, central, paused }: {
   return (
     <div data-reel={reel?.id} data-central={central}
       className="relative aspect-[9/16] overflow-hidden rounded-[34px] border-[6px] border-ink bg-ink text-white shadow-2xl">
-      {central && <Image src={poster} alt="" fill sizes="320px" loading="eager" preload fetchPriority="high" className="object-cover" />}
+      {central && <Image src={poster} alt="" fill sizes="(min-width: 768px) min(23vw, 280px), calc(68vw - 39px)" preload fetchPriority="high" className="object-cover" />}
       <SmartVideo src={mediaUrl(reel?.video_path, videoSrc)!} paused={paused} priority={central}
         poster={central ? undefined : poster} className="absolute inset-0 size-full object-cover" />
       {reel && <>

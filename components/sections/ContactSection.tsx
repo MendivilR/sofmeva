@@ -3,7 +3,7 @@ import type { Locale } from "@/i18n/routing";
 import { pick } from "@/lib/localize";
 import type { Service, SiteSettings } from "@/lib/queries";
 import { ContactChannels } from "./ContactChannels";
-import { ContactForm } from "./ContactForm";
+import { ContactForm } from "@/components/sections/Deferred";
 
 export function ContactSection({ settings, services }: { settings: SiteSettings | null; services: Service[] }) {
   const locale = useLocale() as Locale;

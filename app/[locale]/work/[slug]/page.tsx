@@ -16,7 +16,7 @@ import type { Locale } from "@/i18n/routing";
 import { pick } from "@/lib/localize";
 import { mediaUrl } from "@/lib/media";
 import { getProjectBySlug, getProjects, getSettings } from "@/lib/queries";
-import { alternates } from "@/lib/seo";
+import { alternates, defaultOgImage, siteUrl } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = t("metaTitle", { title: pick(project, "title", locale) });
   const description = pick(project, "seo_description", locale).trim() || pick(project, "summary", locale);
   const cover = mediaUrl(project.cover_image_path);
+  const image = cover ? new URL(cover, siteUrl()).href : defaultOgImage.url;
   return {
     title,
     description,
@@ -44,8 +45,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      images: cover ? [new URL(cover, process.env.NEXT_PUBLIC_SITE_URL || "https://sofmeva.com")] : [],
+      images: [image],
     },
+    twitter: { card: "summary_large_image", images: [image] },
   };
 }
 

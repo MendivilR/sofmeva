@@ -43,7 +43,6 @@ export function LanguageSwitcher({
             type="button"
             lang={code}
             aria-current={active ? "true" : undefined}
-            aria-label={t(code)}
             aria-disabled={isPending || undefined}
             onClick={() => switchTo(code)}
             className={clsx(
@@ -60,7 +59,8 @@ export function LanguageSwitcher({
                   : "text-cream [@media(hover:hover)_and_(pointer:fine)]:hover:underline",
             )}
           >
-            {code}
+            <span>{code.toUpperCase()}</span>
+            <span className="sr-only">{` (${t(code)})`}</span>
           </button>
         );
       })}

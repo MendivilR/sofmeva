@@ -4,6 +4,7 @@ import { ProjectCard } from "@/components/work/ProjectCard";
 import { Link } from "@/i18n/navigation";
 import type { ProjectWithCategory } from "@/lib/queries";
 
+const widths = [58, 42, 42, 33, 67, 100];
 const layout = [
   "md:col-span-7 md:row-span-2",
   "md:col-span-5",
@@ -47,7 +48,8 @@ export function FeaturedWork({
           >
             {projects.map((project, index) => (
               <li key={project.id} className={layout[index]}>
-                <ProjectCard project={project} number={index + 1} />
+                <ProjectCard project={project} number={index + 1}
+                  sizes={`(min-width: 768px) min(${widths[index]}vw, ${Math.ceil(12.16 * widths[index])}px), calc(100vw - 40px)`} />
               </li>
             ))}
           </ul>
