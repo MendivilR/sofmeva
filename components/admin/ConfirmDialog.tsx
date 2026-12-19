@@ -1,9 +1,9 @@
 "use client";
-import messages from "@/messages/en.json";
+import { adminCopy } from "@/lib/admin/copy";
 import { useRef, useId } from "react";
 
 export function ConfirmDialog({ title, rowTitle, confirm }: { rowTitle: string; title: string; confirm: () => void }) {
-  const label = messages.admin.remove.replace("{title}", () => rowTitle);
+  const label = adminCopy.remove(rowTitle);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const id = useId();

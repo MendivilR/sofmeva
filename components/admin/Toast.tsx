@@ -1,5 +1,5 @@
 "use client";
-import messages from "@/messages/en.json";
+import { adminCopy } from "@/lib/admin/copy";
 import { useState, useEffect, useTransition } from "react";
 import { failure, type Result } from "@/lib/admin/project";
 
@@ -32,7 +32,7 @@ export function useSave() {
       const result: Result = await action().catch(() => ({ ok: false as const, message: failure }));
       if (silent && result.ok) return;
       setErrors(result.ok ? {} : result.fieldErrors ?? {});
-      setNotice(old => ({ id: old.id + 1, message: result.ok ? messages.admin.saved : result.message ?? failure }));
+      setNotice(old => ({ id: old.id + 1, message: result.ok ? adminCopy.saved : result.message ?? failure }));
       if (result.ok) done?.(result.id);
     });
   }

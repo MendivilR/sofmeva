@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import messages from "@/messages/en.json";
+import { adminCopy } from "@/lib/admin/copy";
 import { slug, required, type Result } from "@/lib/admin/project";
 import { collections, folders, type Collection } from "@/lib/admin/content";
 import { run, nextOrder, type DB } from "@/lib/admin/run";
@@ -135,7 +135,7 @@ export async function reorderContent(table: Collection, ids: string[]) {
 
 const settings = z.object({
   contact_email: required.pipe(z.email()), whatsapp_number: z.string().trim().regex(/^\d*$/, "Use digits only.").pipe(optional),
-  sms_number: optional.refine(value => value === null || /^\+[1-9]\d{7,14}$/.test(value), messages.admin.sms),
+  sms_number: optional.refine(value => value === null || /^\+[1-9]\d{7,14}$/.test(value), adminCopy.sms),
   cal_link: z.string().trim().transform(s => s.replace(/^https:\/\/cal\.com\//i, "") || null),
   instagram_url: url, tiktok_url: url, youtube_url: url, linkedin_url: url,
   available_for_work: flag, available_for_projects: flag, resume_path: nullable(file("site", /\.pdf$/i)),
