@@ -38,12 +38,8 @@ export function ContactForm({ locale, services }: Props) {
 
   useEffect(() => {
     let active = true;
-    contactTimestamp().then(token => {
-      if (!active) return;
-      if (token) setValue("renderedAt", token);
-      else setStatus("error");
-    }).catch(() => {
-      if (active) setStatus("error");
+    contactTimestamp().catch(() => null).then(token => {
+      if (active && token) setValue("renderedAt", token);
     });
     return () => { active = false; };
   }, [setValue]);
@@ -77,7 +73,7 @@ export function ContactForm({ locale, services }: Props) {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit(send, () => setStatus("error"))}
+    <form noValidate onSubmit={handleSubmit(send, () => setStatus(null))}
       className="grid content-start gap-6 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-cream">
       <input type="hidden" {...register("renderedAt")} />
       <input type="hidden" {...register("locale")} />

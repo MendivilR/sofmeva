@@ -65,7 +65,12 @@ describe("contact", () => {
     expect(deps.resend).not.toHaveBeenCalled();
   });
 
-  it.each([signTime(now - 2999, secret), signTime(now - 5000, "wrong"), "invalid"])(
+  it.each([
+    signTime(now - 2999, secret),
+    signTime(now - 86_400_001, secret),
+    signTime(now - 5000, "wrong"),
+    "invalid",
+  ])(
     "rejects a premature or invalid timestamp %s", async renderedAt => {
       const deps = setup();
       expect(await handleContact({ ...input, renderedAt }, deps)).toEqual({ status: "error" });
@@ -111,6 +116,7 @@ describe("contact", () => {
   it("still replies when settings are missing", async () => {
     const deps = setup();
     await handleContact({ ...input, locale: "en" }, { ...deps, settings: async () => null });
+    expect(deps.rows).toMatchObject([{ email_sent: false }]);
     expect(deps.resend).toHaveBeenCalledTimes(1);
     expect(deps.resend).toHaveBeenCalledWith(expect.objectContaining({
       to: input.email, subject: "Got it, Ana Díaz! 💌",

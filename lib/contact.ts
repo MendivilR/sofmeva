@@ -29,9 +29,11 @@ export function signTime(now: number, secret: string) {
 function validTime(token: unknown, { now, secret }: Deps) {
   if (!secret || typeof token !== "string" || !/^\d{1,16}\.[a-f0-9]{64}$/.test(token)) return false;
   const time = Number(token.split(".")[0]);
+  const age = now - time;
+  if (age < 3000 || age > 24 * 60 * 60 * 1000) return false;
   const expected = Buffer.from(signTime(time, secret));
   const received = Buffer.from(token);
-  return received.length === expected.length && timingSafeEqual(received, expected) && now - time >= 3000;
+  return received.length === expected.length && timingSafeEqual(received, expected);
 }
 
 export async function handleContact(input: ContactInput, deps: Deps): Promise<ContactResult> {
@@ -70,7 +72,7 @@ export async function handleContact(input: ContactInput, deps: Deps): Promise<Co
           react: createElement(AutoReply, { locale, calUrl }),
         });
         const results = await Promise.allSettled(mails.map(async mail => resend(mail)));
-        if (results.every(result => result.status === "fulfilled" && result.value)) {
+        if (settings?.contact_email && results.every(result => result.status === "fulfilled" && result.value)) {
           await db.markSent(id);
         }
       } catch {
