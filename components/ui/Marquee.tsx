@@ -15,12 +15,21 @@ export function Marquee({
   durationSeconds?: number;
   className?: string;
 }) {
-  const sequence = items.flatMap((item, i) => [
+  const renderItems = (offset: number) => items.flatMap((item, i) => [
     <span key={`i-${i}`}>{item}</span>,
-    <span key={`s-${i}`} aria-hidden="true" className="px-6">
-      {separator}
+    <span key={`s-${i}`} aria-hidden="true" className="px-6 font-display italic text-magenta-deep">
+      {(offset + i) % 2 === 0 ? separator : "&"}
     </span>,
   ]);
+  // An odd number of items needs a second pass to alternate across the loop.
+  const sequence = (
+    <>
+      {renderItems(0)}
+      {items.length % 2 === 1 && (
+        <div className="contents motion-reduce:hidden">{renderItems(1)}</div>
+      )}
+    </>
+  );
 
   return (
     <div className={clsx("group overflow-hidden", className)}>

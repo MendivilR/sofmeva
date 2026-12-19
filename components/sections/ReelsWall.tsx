@@ -15,9 +15,9 @@ export function ReelsWall({ reels }: { reels: Reel[] }) {
   if (!reels.length) return <section id="reels" hidden />;
 
   return (
-    <section id="reels" className="pt-24">
+    <section id="reels" aria-labelledby="reels-title" className="bg-cream pt-24">
       <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-5 md:px-8">
-        <h2 className="max-w-[7ch] font-display text-3xl md:text-4xl">
+        <h2 id="reels-title" className="max-w-[7ch] font-display text-3xl md:text-4xl">
           {t.rich("title", { em: chunks => <em className="text-magenta">{chunks}</em> })}
         </h2>
         <p className="max-w-sm text-lg">{t("subtitle")}</p>

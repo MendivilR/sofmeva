@@ -7,6 +7,8 @@ test("See my work has a different color from the hero background", async ({ page
   await expect(link).toBeVisible();
   const background = await hero.evaluate(element => getComputedStyle(element).backgroundColor);
   await expect(link).not.toHaveCSS("color", background);
+  await link.focus();
+  await expect(link).not.toHaveCSS("outline-color", background);
 });
 
 test("reduced motion reveals the About portrait on scroll", async ({ page }) => {
