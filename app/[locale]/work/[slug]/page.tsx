@@ -16,6 +16,7 @@ import type { Locale } from "@/i18n/routing";
 import { pick } from "@/lib/localize";
 import { mediaUrl } from "@/lib/media";
 import { getProjectBySlug, getProjects, getSettings } from "@/lib/queries";
+import { alternates } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
@@ -39,6 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    alternates: alternates(locale, "/work/" + slug),
     openGraph: {
       title,
       description,
