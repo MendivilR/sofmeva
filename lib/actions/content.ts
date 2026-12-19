@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { required } from "@/lib/admin/project";
+import { required, type Result } from "@/lib/admin/project";
 import { collections, folders, type Collection } from "@/lib/admin/content";
 import { run, nextOrder, type DB } from "@/lib/admin/run";
 
@@ -98,7 +98,7 @@ function writeContent(db: DB, value: z.infer<typeof content>, sort_order: number
 }
 
 export async function saveContent(table: Collection, rowId: string | null, input: unknown) {
-  return run(content, { table, id: rowId, fields: input }, async (db, value) => {
+  return run(content, { table, id: rowId, fields: input }, async (db, value): Promise<Result | void> => {
     const { id, table: collection, fields } = value;
     if (value.table === "reels" && value.fields.in_hero) {
       const query = db.from("reels").select("id", { count: "exact", head: true }).eq("in_hero", true);
