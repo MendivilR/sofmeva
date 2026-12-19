@@ -4,6 +4,7 @@ import sitemap from "@/app/sitemap";
 import { getProjects } from "@/lib/queries";
 import { alternates } from "@/lib/seo";
 
+vi.mock("@/lib/fonts", () => ({ fontVariables: "" }));
 vi.mock("@/lib/queries", () => ({
   getProjects: vi.fn(async () => [
     { slug: "one", published: true, updated_at: "2026-01-01T00:00:00Z" },
@@ -20,6 +21,13 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllEnvs();
+});
+
+it("includes the default Open Graph image in the layout metadata", async () => {
+  const { metadata } = await import("@/app/[locale]/layout");
+  expect(metadata.openGraph?.images).toContainEqual(
+    expect.objectContaining({ url: "/opengraph-image" }),
+  );
 });
 
 it("lists Home, Work and published projects in both languages", async () => {
