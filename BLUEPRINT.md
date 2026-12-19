@@ -312,7 +312,7 @@ El orden y el contenido de las secciones los fija esta tabla; `docs/design/home-
 | # | Sección | Contenido | Fondo |
 |---|---|---|---|
 | 1 | **Header** | Logo-wordmark "Sofia Mendivil", nav (Work, Services, About, Contact), selector EN/ES, botón "Book a call" | Transparente sobre hero → crema al hacer scroll |
-| 2 | **Hero** | Titular gigante, subtítulo, 2 CTAs (Book a call / See my work) a la izquierda; a la derecha `PhoneStack`: hasta 3 reels (`in_hero`) en marcos de celular rotados (−8°, 0°, +7°) con badge de plataforma, `@sofmeva` y caption; sticker redondo "7M+ views" y sticker magenta "EN · ES" (texto `white` en negrita: crema sobre magenta no pasa AA en texto pequeño); botón pausa/play. Móvil: solo el celular central bajo el titular | Ink |
+| 2 | **Hero** | Titular gigante, subtítulo, 2 CTAs (Book a call / See my work) a la izquierda; a la derecha `PhoneStack`: hasta 3 reels (`in_hero`) en marcos de celular rotados (−8°, 0°, +7°) con badge de plataforma, `@sofmeva` y caption; sticker redondo "7M+ views" y sticker magenta "EN · ES" (texto `white` en negrita: crema sobre magenta no pasa AA en texto pequeño); botón pausa/play. Si no hay reels publicados: un solo `PhoneFrame` central con `hero_video_path`/`hero_poster_path` (o `/placeholders/hero-loop.mp4` y `/placeholders/hero-poster.jpg`). Móvil: solo el celular central bajo el titular | Ink |
 | 3 | **Marquee** | Servicios en mayúsculas desplazándose; banda rotada −1.5° con borde ink y separadores ✦/& en Instrument Serif italic `magenta-deep` | Lima |
 | 3b | **Reels wall** | Titular "Made for the *feed*." + subtítulo; fila horizontal desplazable (scroll-snap, arrastre/teclado) de reels 9:16 en autoplay en viewport, alternando desfase vertical en desktop; cada uno con badge de plataforma y vistas grandes; link al post original si hay `post_url`. Se oculta si no hay reels | Crema |
 | 4 | **Logos** | Tira de logos de marcas (placeholders hasta que lleguen) | Crema |
@@ -909,7 +909,8 @@ Paso 07b (§16 fila 7b, §3.3 "Home creativa", §6.1 reels/about_photos, §8.1, 
 - Contraste: texto pequeño sobre magenta (sticker "EN · ES", círculo "Play") en white negrita.
 - Accesibilidad: el muro es una región con aria-label y foco por teclado; el carrusel tiene botones con aria-label y región aria-live="polite"; VideoDialog con Esc y foco devuelto; texto blanco sobre video con degradado.
 - CI: en el job "Database (RLS)", después de db reset, exporta NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY de `pnpm supabase status -o env`, instala Chromium de Playwright y corre `pnpm build && pnpm test:e2e -- home-creative home-hero`.
-- Actualiza tests/e2e/home-hero.spec.ts al hero nuevo: con reduced motion ningún video de PhoneStack se reproduce y el marquee no anima; con movimiento, el botón pausa/play del hero pausa los reels; el poster del celular central lleva fetchpriority="high".
+- Sin reels publicados (prod recién lanzado o local sin Supabase), el hero muestra un solo PhoneFrame central con hero_video_path/hero_poster_path o los placeholders hero-loop.mp4/hero-poster.jpg.
+- Actualiza tests/e2e/home-hero.spec.ts al hero nuevo: con reduced motion ningún video de PhoneStack se reproduce y el marquee no anima; con movimiento, el botón pausa/play del hero pausa los reels; el poster del celular central lleva fetchpriority="high"; sin Supabase (0 reels) hay exactamente 1 video en #hero.
 - tests/e2e/home-creative.spec.ts: con datos del seed, el hero muestra 3 reels y el muro el resto sin repetir; con reducedMotion "reduce" ningún video de la Home está reproduciéndose; el carrusel cambia de cita con el botón Next.
 Verificación: pnpm test -- reels && pnpm test:e2e -- home-creative home-hero
 ```
