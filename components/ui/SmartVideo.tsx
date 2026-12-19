@@ -1,106 +1,106 @@
 "use client";
 
-import { clsx } from "clsx";
 import { useEffect, useRef, useState } from "react";
 
-type SmartVideoProps = {
+// Share slots across sections. A newly visible video can take a released slot.
+const mobileQuery = "(max-width: 767px), (pointer: coarse)";
+const candidates = new Map<HTMLVideoElement, number>();
+
+function reconcile() {
+  const mobile = matchMedia(mobileQuery).matches;
+  const limit = mobile ? 2 : Infinity;
+  const ranked = [...candidates].sort((a, b) => b[1] - a[1]);
+  for (const [video] of ranked.slice(limit)) video.pause();
+  for (const [video] of ranked.slice(0, limit)) {
+    if (video.paused) video.play().catch(() => {});
+  }
+}
+
+type Props = {
   src: string;
   poster?: string;
   className?: string;
-  /** Decorative background videos are hidden from assistive tech. */
-  decorative?: boolean;
-  /** Labels for an optional pause/play toggle (WCAG 2.2.2). Omit to render no toggle. */
-  controlsLabel?: { pause: string; play: string };
-  controlsClassName?: string;
+  paused?: boolean;
+  priority?: boolean;
+  preview?: boolean;
+  controls?: boolean;
 };
 
-function prefersReducedMotion() {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-/**
- * Muted, inline, looping video that plays only while in the viewport.
- * With prefers-reduced-motion it never plays and shows the poster instead.
- */
-export function SmartVideo({
-  src,
-  poster,
-  className,
-  decorative = true,
-  controlsLabel,
-  controlsClassName,
-}: SmartVideoProps) {
+export function SmartVideo({ src, poster, className, paused, priority, preview, controls }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [userPaused, setUserPaused] = useState(false);
-  const [reduced, setReduced] = useState(true);
   const [playing, setPlaying] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    if (reduced || userPaused) {
-      video.pause();
-      return;
+    if (controls) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) video.pause();
+      });
+      observer.observe(video);
+      return () => {
+        observer.disconnect();
+        video.pause();
+      };
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !prefersReducedMotion()) {
-          video.play().catch(() => {
-            // Autoplay can be refused (e.g. data saver); the poster stays visible.
-          });
-        } else {
-          video.pause();
-        }
-      },
-      { threshold: 0.25 },
-    );
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const fine = matchMedia("(hover: hover) and (pointer: fine)");
+    const mobile = matchMedia(mobileQuery);
+    const card = preview ? video.closest("[data-card]") : null;
+    let ratio = 0;
+
+    function update() {
+      if (!video) return;
+      const active = !card || !fine.matches || card.matches(":hover, :focus-within");
+      if (!paused && ratio > 0 && active && !reduce.matches && !document.hidden && !document.querySelector("dialog[open]")) {
+        candidates.set(video, ratio);
+      } else {
+        candidates.delete(video);
+        video.pause();
+        if (reduce.matches && video.currentTime > 0) video.load();
+      }
+      reconcile();
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      ratio = entry.intersectionRatio;
+      update();
+    }, { threshold: [0, 0.01, 0.25, 0.5, 0.75, 1] });
     observer.observe(video);
-    return () => observer.disconnect();
-  }, [reduced, userPaused]);
+    const events = ["pointerenter", "pointerleave", "focusin", "focusout"];
+    events.forEach(event => card?.addEventListener(event, update));
+    const sources = [reduce, mobile, fine];
+    sources.forEach(source => source.addEventListener("change", update));
+    document.addEventListener("visibilitychange", update);
+    document.addEventListener("introchange", update);
+    return () => {
+      observer.disconnect();
+      events.forEach(event => card?.removeEventListener(event, update));
+      sources.forEach(source => source.removeEventListener("change", update));
+      document.removeEventListener("visibilitychange", update);
+      document.removeEventListener("introchange", update);
+      candidates.delete(video);
+      video.pause();
+      reconcile();
+    };
+  }, [paused, preview, controls, src]);
 
   return (
-    <>
-      <video
-        ref={ref}
-        className={clsx("object-cover", className)}
-        src={src}
-        poster={poster}
-        muted
-        playsInline
-        loop
-        preload={reduced ? "none" : "metadata"}
-        aria-hidden={decorative || undefined}
-        tabIndex={decorative ? -1 : undefined}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        data-testid="smart-video"
-      />
-      {controlsLabel && !reduced ? (
-        <button
-          type="button"
-          onClick={() => setUserPaused((v) => !v)}
-          aria-label={playing ? controlsLabel.pause : controlsLabel.play}
-          className={clsx(
-            "inline-flex size-11 cursor-pointer items-center justify-center rounded-pill border-2 border-cream text-cream",
-            "transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97]",
-            "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream",
-            "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-cream [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink",
-            controlsClassName,
-          )}
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="currentColor">
-            {playing ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M8 5v14l11-7z" />}
-          </svg>
-        </button>
-      ) : null}
-    </>
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      controls={controls}
+      muted={!controls}
+      loop={!controls}
+      playsInline
+      preload={priority ? "metadata" : "none"}
+      aria-hidden={controls ? undefined : true}
+      tabIndex={controls ? undefined : -1}
+      data-testid={preview ? "card-video" : "smart-video"}
+      onPlaying={() => setPlaying(true)}
+      onPause={() => setPlaying(false)}
+      className={`${priority ? "motion-reduce:opacity-0" : ""} ${className ?? ""} ${(preview || priority) && !playing && !paused ? "opacity-0" : ""}`}
+    />
   );
 }

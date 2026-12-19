@@ -5,10 +5,10 @@ import type { BrandLogo } from "@/lib/queries";
 
 export function LogoStrip({ logos }: { logos: BrandLogo[] }) {
   const t = useTranslations("logos");
-  if (logos.length === 0) return null;
+  if (logos.length === 0) return <section id="logos" />;
 
   return (
-    <section aria-labelledby="logos-title" className="bg-cream py-16">
+    <section id="logos" aria-labelledby="logos-title" className="bg-cream py-16">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <h2 id="logos-title" className="text-sm font-semibold uppercase tracking-label text-muted">
           {t("title")}

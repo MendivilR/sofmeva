@@ -28,10 +28,10 @@ export function Marquee({
       <div
         aria-hidden="true"
         data-testid="marquee-track"
-        className="flex w-max animate-marquee whitespace-nowrap group-hover:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:w-auto motion-reduce:flex-wrap motion-reduce:whitespace-normal"
+        className="flex w-max animate-marquee whitespace-nowrap [@media(hover:hover)_and_(pointer:fine)]:group-hover:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:w-auto motion-reduce:flex-wrap motion-reduce:whitespace-normal"
         style={{ ["--marquee-duration" as string]: `${durationSeconds}s` }}
       >
-        <div className="flex shrink-0 items-center">{sequence}</div>
+        <div className="flex shrink-0 items-center motion-reduce:w-full motion-reduce:flex-wrap">{sequence}</div>
         <div className="flex shrink-0 items-center motion-reduce:hidden">{sequence}</div>
       </div>
     </div>

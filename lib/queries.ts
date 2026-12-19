@@ -106,3 +106,23 @@ export async function getLogos(): Promise<BrandLogo[]> {
   const supabase = createSupabasePublicClient();
   return unwrap(await supabase.from("brand_logos").select("*").order("sort_order"), "logos");
 }
+
+export type Reel = Tables<"reels">;
+
+export async function getReels(): Promise<Reel[]> {
+  if (!isSupabaseConfigured()) return [];
+  const supabase = createSupabasePublicClient();
+  const result = await supabase.from("reels").select("*").eq("published", true)
+    .order("sort_order").order("id");
+  return unwrap(result, "reels");
+}
+
+export type AboutPhoto = Tables<"about_photos">;
+
+export async function getAboutPhotos(): Promise<AboutPhoto[]> {
+  if (!isSupabaseConfigured()) return [];
+  const supabase = createSupabasePublicClient();
+  const result = await supabase.from("about_photos").select("*").eq("published", true)
+    .order("sort_order").order("id").limit(3);
+  return unwrap(result, "about_photos");
+}
