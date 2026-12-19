@@ -26,8 +26,10 @@
     "title": "Contenido que <em>detiene</em> el scroll.",
     "subtitle": "Creo videos de marca, gráficos y campañas para marcas de belleza y lifestyle, en inglés y en español.",
     "sticker": "7M+ vistas",
-    "pause": "Pausar video de fondo",
-    "play": "Reproducir video de fondo"
+    "pause": "Pausar videos",
+    "play": "Reproducir videos",
+    "handle": "@sofmeva",
+    "languages": "EN · ES"
   },
   "logos": {
     "title": "Marcas con las que he trabajado"
@@ -41,14 +43,19 @@
     "point3": "Estrategia, grabación, edición y diseño en un solo lugar",
     "availProjects": "Disponible para proyectos freelance",
     "availJobs": "Abierta a puestos en equipo",
-    "portraitAlt": "Retrato de Sofia Mendivil"
+    "portraitAlt": "Retrato de Sofia Mendivil",
+    "introCta": "Mira mi intro de 30 s",
+    "introTitle": "Intro de Sofia",
+    "close": "Cerrar",
+    "origin": "MX → NYC"
   },
   "stats": {
     "title": "<em>Números que hablan.</em>"
   },
   "services": {
     "title": "Lo que hago",
-    "note": "Cada proyecto es distinto. Hablemos y te envío una cotización."
+    "note": "Cada proyecto es distinto. Hablemos y te envío una cotización.",
+    "heading": "Cinco formas de <em>ayudarte a crecer</em>."
   },
   "work": {
     "eyebrow": "Trabajo seleccionado",
@@ -57,7 +64,8 @@
     "pageIntro": "Videos, campañas, gráficos y fotos para marcas y creadores.",
     "filterAll": "Todo",
     "empty": "Aún no hay nada aquí. Vuelve pronto.",
-    "endCta": "¿Te gusta lo que ves? Hagamos el tuyo."
+    "endCta": "¿Te gusta lo que ves? Hagamos el tuyo.",
+    "play": "Play"
   },
   "case": {
     "client": "Cliente",
@@ -74,7 +82,10 @@
     "cta": "¿Quieres resultados así?"
   },
   "testimonials": {
-    "title": "Lo que dicen"
+    "title": "Lo que dicen",
+    "prev": "Testimonio anterior",
+    "next": "Siguiente testimonio",
+    "goTo": "Ver testimonio {n}"
   },
   "contact": {
     "eyebrow": "Trabajemos juntos",
@@ -127,5 +138,12 @@
       "FOTOGRAFÍA",
       "REDACCIÓN"
     ]
+  },
+  "reels": {
+    "title": "Hecho para el <em>feed</em>.",
+    "subtitle": "Videos cortos que las marcas sí publican y la gente sí ve.",
+    "views": "vistas",
+    "regionLabel": "Reels, desliza de lado",
+    "openPost": "Ver en {platform}"
   }
 }

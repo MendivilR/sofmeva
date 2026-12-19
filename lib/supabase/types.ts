@@ -5,7 +5,21 @@ export type Database = {
   
   "public": {
           Tables: {
-            "admins": {
+            "about_photos": {
+                  Row: {
+                    "alt_en": string | null,"alt_es": string | null,"caption_en": string | null,"caption_es": string | null,"id": string,"image_path": string,"is_placeholder": boolean,"published": boolean,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alt_en"?: string | null,"alt_es"?: string | null,"caption_en"?: string | null,"caption_es"?: string | null,"id"?: string,"image_path": string,"is_placeholder"?: boolean,"published"?: boolean,"sort_order"?: number
+                  }
+                  Update: {
+                    "alt_en"?: string | null,"alt_es"?: string | null,"caption_en"?: string | null,"caption_es"?: string | null,"id"?: string,"image_path"?: string,"is_placeholder"?: boolean,"published"?: boolean,"sort_order"?: number
+                  }
+                  Relationships: [
+
+                  ]
+                },"admins": {
                   Row: {
                     "user_id": string
                   }
@@ -101,30 +115,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"services": {
+                },"reels": {
                   Row: {
-                    "deliverables_en": (string)[],"deliverables_es": (string)[],"description_en": string,"description_es": string | null,"id": string,"published": boolean,"slug": string,"sort_order": number,"title_en": string,"title_es": string | null
+                    "caption_en": string | null,"caption_es": string | null,"id": string,"in_hero": boolean,"is_placeholder": boolean,"platform": string,"post_url": string | null,"poster_path": string,"published": boolean,"sort_order": number,"video_path": string,"views": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "deliverables_en"?: (string)[],"deliverables_es"?: (string)[],"description_en": string,"description_es"?: string | null,"id"?: string,"published"?: boolean,"slug": string,"sort_order"?: number,"title_en": string,"title_es"?: string | null
+                    "caption_en"?: string | null,"caption_es"?: string | null,"id"?: string,"in_hero"?: boolean,"is_placeholder"?: boolean,"platform": string,"post_url"?: string | null,"poster_path": string,"published"?: boolean,"sort_order"?: number,"video_path": string,"views"?: string | null
                   }
                   Update: {
-                    "deliverables_en"?: (string)[],"deliverables_es"?: (string)[],"description_en"?: string,"description_es"?: string | null,"id"?: string,"published"?: boolean,"slug"?: string,"sort_order"?: number,"title_en"?: string,"title_es"?: string | null
+                    "caption_en"?: string | null,"caption_es"?: string | null,"id"?: string,"in_hero"?: boolean,"is_placeholder"?: boolean,"platform"?: string,"post_url"?: string | null,"poster_path"?: string,"published"?: boolean,"sort_order"?: number,"video_path"?: string,"views"?: string | null
+                  }
+                  Relationships: [
+
+                  ]
+                },"services": {
+                  Row: {
+                    "deliverables_en": (string)[],"deliverables_es": (string)[],"description_en": string,"description_es": string | null,"id": string,"preview_poster_path": string | null,"preview_video_path": string | null,"published": boolean,"slug": string,"sort_order": number,"title_en": string,"title_es": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "deliverables_en"?: (string)[],"deliverables_es"?: (string)[],"description_en": string,"description_es"?: string | null,"id"?: string,"preview_poster_path"?: string | null,"preview_video_path"?: string | null,"published"?: boolean,"slug": string,"sort_order"?: number,"title_en": string,"title_es"?: string | null
+                  }
+                  Update: {
+                    "deliverables_en"?: (string)[],"deliverables_es"?: (string)[],"description_en"?: string,"description_es"?: string | null,"id"?: string,"preview_poster_path"?: string | null,"preview_video_path"?: string | null,"published"?: boolean,"slug"?: string,"sort_order"?: number,"title_en"?: string,"title_es"?: string | null
                   }
                   Relationships: [
                     
                   ]
                 },"site_settings": {
                   Row: {
-                    "about_photo_path": string | null,"available_for_projects": boolean,"available_for_work": boolean,"cal_link": string | null,"contact_email": string,"hero_poster_path": string | null,"hero_video_path": string | null,"id": number,"instagram_url": string | null,"linkedin_url": string | null,"resume_path": string | null,"sms_number": string | null,"tiktok_url": string | null,"updated_at": string,"whatsapp_number": string | null,"youtube_url": string | null
+                    "about_photo_path": string | null,"available_for_projects": boolean,"available_for_work": boolean,"cal_link": string | null,"contact_email": string,"hero_poster_path": string | null,"hero_video_path": string | null,"id": number,"instagram_url": string | null,"intro_poster_path": string | null,"intro_video_path": string | null,"linkedin_url": string | null,"resume_path": string | null,"sms_number": string | null,"tiktok_url": string | null,"updated_at": string,"whatsapp_number": string | null,"youtube_url": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "about_photo_path"?: string | null,"available_for_projects"?: boolean,"available_for_work"?: boolean,"cal_link"?: string | null,"contact_email": string,"hero_poster_path"?: string | null,"hero_video_path"?: string | null,"id"?: number,"instagram_url"?: string | null,"linkedin_url"?: string | null,"resume_path"?: string | null,"sms_number"?: string | null,"tiktok_url"?: string | null,"updated_at"?: string,"whatsapp_number"?: string | null,"youtube_url"?: string | null
+                    "about_photo_path"?: string | null,"available_for_projects"?: boolean,"available_for_work"?: boolean,"cal_link"?: string | null,"contact_email": string,"hero_poster_path"?: string | null,"hero_video_path"?: string | null,"id"?: number,"instagram_url"?: string | null,"intro_poster_path"?: string | null,"intro_video_path"?: string | null,"linkedin_url"?: string | null,"resume_path"?: string | null,"sms_number"?: string | null,"tiktok_url"?: string | null,"updated_at"?: string,"whatsapp_number"?: string | null,"youtube_url"?: string | null
                   }
                   Update: {
-                    "about_photo_path"?: string | null,"available_for_projects"?: boolean,"available_for_work"?: boolean,"cal_link"?: string | null,"contact_email"?: string,"hero_poster_path"?: string | null,"hero_video_path"?: string | null,"id"?: number,"instagram_url"?: string | null,"linkedin_url"?: string | null,"resume_path"?: string | null,"sms_number"?: string | null,"tiktok_url"?: string | null,"updated_at"?: string,"whatsapp_number"?: string | null,"youtube_url"?: string | null
+                    "about_photo_path"?: string | null,"available_for_projects"?: boolean,"available_for_work"?: boolean,"cal_link"?: string | null,"contact_email"?: string,"hero_poster_path"?: string | null,"hero_video_path"?: string | null,"id"?: number,"instagram_url"?: string | null,"intro_poster_path"?: string | null,"intro_video_path"?: string | null,"linkedin_url"?: string | null,"resume_path"?: string | null,"sms_number"?: string | null,"tiktok_url"?: string | null,"updated_at"?: string,"whatsapp_number"?: string | null,"youtube_url"?: string | null
                   }
                   Relationships: [
                     

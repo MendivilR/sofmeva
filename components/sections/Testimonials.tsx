@@ -1,40 +1,47 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
 import { pick } from "@/lib/localize";
+import { mediaUrl } from "@/lib/media";
 import type { Testimonial } from "@/lib/queries";
 
-/**
- * Magenta band (§8.1 row 9). Quotes are ≥ 24 px cream (large-text contrast);
- * small attribution text uses white, which reaches 4.5:1 on magenta.
- */
 export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
   const t = useTranslations("testimonials");
   const locale = useLocale() as Locale;
-  if (testimonials.length === 0) return null;
+  const [index, setIndex] = useState(0);
+  const count = testimonials.length;
+  const item = testimonials[index % count];
+  if (!item) return <section id="testimonials" />;
+  const avatar = mediaUrl(item.avatar_path);
 
   return (
-    <section aria-labelledby="testimonials-title" className="bg-magenta py-24 text-cream md:py-32">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <h2 id="testimonials-title" className="font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-none">
-          {t("title")}
-        </h2>
-        <ul className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
-          {testimonials.map((item) => (
-            <li key={item.id}>
-              <figure className="flex h-full flex-col border-t-2 border-cream/60 pt-8">
-                <blockquote className="font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-snug italic">
-                  <p>“{pick(item, "quote", locale)}”</p>
-                </blockquote>
-                <figcaption className="mt-8 text-base text-white">
-                  <span className="font-semibold">{item.author_name}</span>
-                  {item.author_role || item.company ? (
-                    <span className="block">{[item.author_role, item.company].filter(Boolean).join(", ")}</span>
-                  ) : null}
-                </figcaption>
-              </figure>
-            </li>
+    <section id="testimonials" aria-labelledby="testimonials-title" className="relative overflow-hidden bg-magenta py-24 text-white md:py-32">
+      <span aria-hidden="true" className="absolute top-0 right-8 font-display text-[24rem] leading-none opacity-15">”</span>
+      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+        <h2 id="testimonials-title" className="text-sm font-bold uppercase tracking-label">{t("title")}</h2>
+        <figure aria-live="polite" aria-atomic="true">
+          <blockquote className="mt-6 max-w-5xl font-display text-[clamp(2.25rem,5vw,5rem)] leading-none text-cream italic">
+            “{pick(item, "quote", locale)}”
+          </blockquote>
+          <figcaption className="mt-8 flex items-center gap-4">
+            {avatar ? <Image src={avatar} width={56} height={56} alt="" className="size-14 rounded-pill object-cover" /> :
+              <span aria-hidden="true" className="grid size-14 place-items-center rounded-pill bg-cream font-display text-xl text-ink">{item.author_name[0]}</span>}
+            <div><strong>{item.author_name}</strong><p>{[item.author_role, item.company].filter(Boolean).join(", ")}</p></div>
+          </figcaption>
+        </figure>
+        {count > 1 && <div className="mt-10 flex flex-wrap items-center">
+          <button type="button" className="size-11 text-xl" aria-label={t("prev")} onClick={() => setIndex((index + count - 1) % count)}>←</button>
+          {testimonials.map((entry, i) => (
+            <button key={entry.id} type="button" className="grid size-11 place-items-center" aria-label={t("goTo", { n: i + 1 })}
+              aria-current={item.id === entry.id} onClick={() => setIndex(i)}>
+              <span className={`h-1 w-9 rounded-pill ${item.id === entry.id ? "bg-lime" : "bg-white/60"}`} />
+            </button>
           ))}
-        </ul>
+          <button type="button" className="size-11 text-xl" aria-label={t("next")} onClick={() => setIndex((index + 1) % count)}>→</button>
+        </div>}
       </div>
     </section>
   );

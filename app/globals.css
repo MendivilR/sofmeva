@@ -76,3 +76,49 @@
     outline-offset: 3px;
   }
 }
+
+.service-preview,
+.project-play {
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service:is(:hover, :focus-within) h3 {
+    color: var(--color-lime);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .service:is(:hover, :focus-within) .service-preview,
+  [data-card]:is(:hover, :focus-within) .project-play {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-preview,
+  .project-play {
+    transition: none;
+  }
+}
+
+@media not all and (hover: hover) and (pointer: fine) {
+  .service-preview {
+    display: none;
+  }
+}
+
+:is(#hero, #about, #work) a,
+#about button {
+  transition-property: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#hero, #about, #work) a,
+  #about button {
+    transition: none;
+    scale: none;
+  }
+}

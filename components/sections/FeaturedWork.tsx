@@ -1,19 +1,17 @@
-import { clsx } from "clsx";
 import { useTranslations } from "next-intl";
 import { buttonClasses } from "@/components/ui/Button";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { Link } from "@/i18n/navigation";
 import type { ProjectWithCategory } from "@/lib/queries";
 
-/** Asymmetric editorial layout on a 12-column grid: wide/narrow pairs that alternate, with a vertical offset. */
-const LAYOUT = [
-  { span: "md:col-span-7", aspect: "4:5", offset: "" },
-  { span: "md:col-span-5", aspect: "9:16", offset: "md:mt-24" },
-  { span: "md:col-span-5", aspect: "1:1", offset: "" },
-  { span: "md:col-span-7", aspect: "16:9", offset: "md:mt-16" },
-  { span: "md:col-span-6", aspect: "4:5", offset: "" },
-  { span: "md:col-span-6", aspect: "4:5", offset: "md:mt-24" },
-] as const;
+const layout = [
+  "md:col-span-7 md:row-span-2",
+  "md:col-span-5",
+  "md:col-span-5",
+  "md:col-span-4 md:row-span-2",
+  "md:col-span-8 md:row-span-2",
+  "md:col-span-12",
+];
 
 export function FeaturedWork({
   projects,
@@ -26,7 +24,7 @@ export function FeaturedWork({
     <section
       id="work"
       aria-labelledby="work-title"
-      className="scroll-mt-20 bg-cream pb-24 md:pb-32"
+      className="scroll-mt-20 bg-cream pt-24 md:pt-32"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <p className="text-sm font-semibold uppercase tracking-label text-magenta-deep">
@@ -44,25 +42,14 @@ export function FeaturedWork({
         {/* The section (and #work anchor) always renders; the grid only when there are projects. */}
         {projects.length > 0 ? (
           <ul
-            className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-12"
+            className="mt-14 grid auto-rows-[26rem] gap-5 md:auto-rows-[clamp(16rem,23vw,22rem)] md:grid-cols-12"
             data-testid="featured-grid"
           >
-            {projects.map((project, index) => {
-              const slot = LAYOUT[index % LAYOUT.length];
-              return (
-                <li key={project.id} className={clsx(slot.span, slot.offset)}>
-                  <ProjectCard
-                    project={project}
-                    aspect={slot.aspect}
-                    sizes={
-                      slot.span.endsWith("7")
-                        ? "(min-width: 768px) 58vw, 100vw"
-                        : "(min-width: 768px) 42vw, 100vw"
-                    }
-                  />
-                </li>
-              );
-            })}
+            {projects.map((project, index) => (
+              <li key={project.id} className={layout[index]}>
+                <ProjectCard project={project} number={index + 1} />
+              </li>
+            ))}
           </ul>
         ) : null}
 

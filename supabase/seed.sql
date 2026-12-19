@@ -124,3 +124,22 @@ insert into public.projects (
     '[]'::jsonb, array['Lightroom', 'Photoshop'],
     'projects/example/portraits-cover.jpg', '4:5', false, false, 3
   );
+
+insert into public.reels
+  (video_path, poster_path, platform, views, caption_en, caption_es, in_hero, is_placeholder, published, sort_order)
+select '/placeholders/hero-loop.mp4', '/placeholders/reel-' || n || '.jpg',
+  platform, views, en, es, n <= 3, true, true, n
+from (values
+  (1, 'tiktok', '2.3M', 'Behind the scenes', 'Tras cámaras'),
+  (2, 'instagram', '870K', 'Glow campaign', 'Campaña Glow'),
+  (3, 'youtube', '1.1M', 'Studio day', 'Día de estudio'),
+  (4, 'youtube', '420K', 'Brooklyn mornings', 'Mañanas en Brooklyn'),
+  (5, 'instagram', '650K', 'The edit', 'La edición'),
+  (6, 'tiktok', '300K', 'On location', 'En locación')
+) as samples(n, platform, views, en, es);
+
+insert into public.about_photos (image_path, alt_en, alt_es, caption_en, caption_es, is_placeholder, published, sort_order)
+values
+  ('/placeholders/about-1.jpg', 'Diagonal bands of pink and white', 'Franjas diagonales rosas y blancas', 'On set', 'En el set', true, true, 1),
+  ('/placeholders/about-2.jpg', 'Diagonal gradient from cream to black', 'Degradado diagonal de crema a negro', 'Brooklyn', 'Brooklyn', true, true, 2),
+  ('/placeholders/about-3.jpg', 'Vertical bands of magenta, cream and lime green', 'Franjas verticales de magenta, crema y verde lima', 'UCF · Film', 'UCF · Cine', true, true, 3);

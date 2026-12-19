@@ -1,15 +1,19 @@
-import Image from "next/image";
+import { PhotoCollage } from "./PhotoCollage";
+import { VideoDialog } from "@/components/ui/VideoDialog";
+import type { AboutPhoto } from "@/lib/queries";
 import { useTranslations } from "next-intl";
 import { buttonClasses } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { Sticker } from "@/components/ui/Sticker";
 
 export function About({
-  portraitSrc,
+  photos, intro, poster, portraitSrc,
   resumeHref,
   availableForProjects,
   availableForWork,
 }: {
+  photos: AboutPhoto[];
+  intro?: string;
+  poster?: string;
   portraitSrc: string;
   resumeHref?: string;
   availableForProjects: boolean;
@@ -22,12 +26,7 @@ export function About({
     <section id="about" aria-labelledby="about-title" className="scroll-mt-20 bg-cream py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-12 md:px-8">
         <Reveal className="relative md:col-span-5">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-card [clip-path:polygon(0_0,100%_4%,100%_100%,0_96%)]">
-            <Image src={portraitSrc} alt={t("about.portraitAlt")} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
-          </div>
-          <Sticker className="absolute -top-4 right-4 md:-right-6" rotate={6}>
-            {t("hero.sticker")}
-          </Sticker>
+          <PhotoCollage photos={photos} portrait={portraitSrc} />
         </Reveal>
 
         <div className="md:col-span-7 md:pl-8">
@@ -56,6 +55,7 @@ export function About({
               {t("cta.resume")}
             </a>
           ) : null}
+          {intro && <VideoDialog src={intro} poster={poster} />}
         </div>
       </div>
     </section>

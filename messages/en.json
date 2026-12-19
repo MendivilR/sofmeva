@@ -26,8 +26,10 @@
     "title": "Content that <em>stops</em> the scroll.",
     "subtitle": "I create branded videos, graphics and campaigns for beauty and lifestyle brands, in English and Spanish.",
     "sticker": "7M+ views",
-    "pause": "Pause background video",
-    "play": "Play background video"
+    "pause": "Pause videos",
+    "play": "Play videos",
+    "handle": "@sofmeva",
+    "languages": "EN · ES"
   },
   "logos": {
     "title": "Brands I've worked with"
@@ -41,14 +43,19 @@
     "point3": "Strategy, shooting, editing and design under one roof",
     "availProjects": "Available for freelance projects",
     "availJobs": "Open to team roles",
-    "portraitAlt": "Portrait of Sofia Mendivil"
+    "portraitAlt": "Portrait of Sofia Mendivil",
+    "introCta": "Watch my 30-sec intro",
+    "introTitle": "Sofia's intro",
+    "close": "Close",
+    "origin": "MX → NYC"
   },
   "stats": {
     "title": "<em>Numbers that speak.</em>"
   },
   "services": {
     "title": "What I do",
-    "note": "Every project is custom. Let's talk and I'll send you a quote."
+    "note": "Every project is custom. Let's talk and I'll send you a quote.",
+    "heading": "Five ways I can <em>help you grow</em>."
   },
   "work": {
     "eyebrow": "Selected work",
@@ -57,7 +64,8 @@
     "pageIntro": "Videos, campaigns, graphics and photos for brands and creators.",
     "filterAll": "All",
     "empty": "Nothing here yet. Check back soon.",
-    "endCta": "Like what you see? Let's make yours."
+    "endCta": "Like what you see? Let's make yours.",
+    "play": "Play"
   },
   "case": {
     "client": "Client",
@@ -74,7 +82,10 @@
     "cta": "Want results like these?"
   },
   "testimonials": {
-    "title": "Kind words"
+    "title": "Kind words",
+    "prev": "Previous testimonial",
+    "next": "Next testimonial",
+    "goTo": "Show testimonial {n}"
   },
   "contact": {
     "eyebrow": "Let's work together",
@@ -127,5 +138,12 @@
       "PHOTOGRAPHY",
       "COPYWRITING"
     ]
+  },
+  "reels": {
+    "title": "Made for the <em>feed</em>.",
+    "subtitle": "Short-form videos that brands actually post, and people actually watch.",
+    "views": "views",
+    "regionLabel": "Reels, scroll sideways",
+    "openPost": "Watch on {platform}"
   }
 }
