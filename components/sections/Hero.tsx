@@ -24,7 +24,7 @@ export function Hero({ reels, videoSrc, posterSrc }: { reels: Reel[]; videoSrc: 
             </Link>
             <Link
               href="/work"
-              className={`${buttonClasses({ variant: "secondary", size: "lg" })} border-cream text-cream [@media(hover:hover)_and_(pointer:fine)]:hover:bg-cream [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink focus-visible:outline-cream`}
+              className={`${buttonClasses({ variant: "secondary", size: "lg" })} border-cream! text-cream! [@media(hover:hover)_and_(pointer:fine)]:hover:bg-cream! [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink! focus-visible:outline-cream`}
             >
               {t("cta.seeWork")}
             </Link>

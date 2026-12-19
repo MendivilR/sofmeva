@@ -1,5 +1,23 @@
 import { expect, test } from "@playwright/test";
 
+test("See my work has a different color from the hero background", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator("#hero");
+  const link = hero.getByRole("link", { name: /^see my work$/i });
+  await expect(link).toBeVisible();
+  const background = await hero.evaluate(element => getComputedStyle(element).backgroundColor);
+  await expect(link).not.toHaveCSS("color", background);
+});
+
+test("reduced motion reveals the About portrait on scroll", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const about = page.locator("#about");
+  await about.evaluate(element => element.scrollIntoView({ block: "start" }));
+  await expect(about.locator("img").first()).toBeVisible();
+  await expect(about.locator(":scope > div > div:has(figure)")).toHaveCSS("opacity", "1");
+});
+
 test("without Supabase the central phone is the only hero video", async ({ page }) => {
   test.skip(!!process.env.NEXT_PUBLIC_SUPABASE_URL, "Requires empty local content");
   await page.goto("/");

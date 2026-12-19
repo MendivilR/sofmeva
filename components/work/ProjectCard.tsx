@@ -14,7 +14,7 @@ export function ProjectCard({ project, number }: { project: ProjectWithCategory;
   const cover = mediaUrl(project.cover_image_path);
   const video = mediaUrl(project.cover_video_path);
   const first = Array.isArray(project.metrics) ? project.metrics[0] : null;
-  const metric = first && typeof first === "object" && typeof first.value === "string"
+  const metric = first && typeof first === "object" && !Array.isArray(first) && typeof first.value === "string"
     ? {
         value: first.value,
         label_en: typeof first.label_en === "string" ? first.label_en : "",

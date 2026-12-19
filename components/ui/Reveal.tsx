@@ -26,10 +26,10 @@ export function Reveal({
   return (
     <Component
       className={className}
-      initial={reduce ? false : { opacity: 0, transform: "translateY(24px)" }}
-      whileInView={reduce ? undefined : { opacity: 1, transform: "translateY(0px)" }}
+      initial={{ opacity: 0, transform: "translateY(24px)" }}
+      whileInView={{ opacity: 1, transform: "translateY(0px)" }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.4, delay, ease: EASE_OUT }}
+      transition={reduce ? { duration: 0 } : { duration: 0.4, delay, ease: EASE_OUT }}
     >
       {children}
     </Component>
