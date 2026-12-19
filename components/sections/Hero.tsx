@@ -12,7 +12,7 @@ export function Hero({ videoSrc, posterSrc }: { videoSrc?: string; posterSrc: st
     <section id="hero" aria-labelledby="hero-title" className="relative isolate flex min-h-svh items-end overflow-hidden bg-ink text-cream">
       {/* Poster is the LCP image; the video paints over it once it plays. */}
       <Image src={posterSrc} alt="" fill preload fetchPriority="high" loading="eager" sizes="100vw" className="-z-20 object-cover" />
-      {videoSrc ? <SmartVideo src={videoSrc} poster={posterSrc} className="absolute inset-0 -z-10 size-full" controlsLabel={{ pause: t("hero.pause"), play: t("hero.play") }} controlsClassName="absolute right-5 bottom-5 z-10 md:right-8 md:bottom-8" /> : null}
+      {videoSrc ? <SmartVideo src={videoSrc} className="absolute inset-0 -z-10 size-full" controlsLabel={{ pause: t("hero.pause"), play: t("hero.play") }} controlsClassName="absolute right-5 bottom-5 z-10 md:right-8 md:bottom-8" /> : null}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/40" />
 
       <div className="mx-auto w-full max-w-7xl px-5 pt-32 pb-20 md:px-8 md:pb-24">
