@@ -55,7 +55,7 @@ export function ProjectEditor({ project: p, categories }: { project: Tables<"pro
           aria-invalid={!!errors.category_id} aria-describedby="category-error">
           <option value="">Uncategorized</option>
           {categories.map(c => <option key={c.id} value={c.id}>{c.name_en}</option>)}
-        </select><span id="category-error">{errors.category_id}</span></label>
+        </select><span role="alert" id="category-error">{errors.category_id}</span></label>
         <Field label="Year" name="year" value={p.year?.toString()} error={errors.year} />
         <Field label="Tools (comma-separated)" name="tools" value={p.tools.join(", ")} />
       </div>

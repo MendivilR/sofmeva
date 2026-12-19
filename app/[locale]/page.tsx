@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { alternates, siteUrl } from "@/lib/seo";
 import { connection } from "next/server";
 import { splitReels } from "@/lib/reels";
-import { ReelsWall } from "@/components/sections/ReelsWall";
+import { ReelsWall, Testimonials } from "@/components/sections/Deferred";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { About } from "@/components/sections/About";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -12,7 +12,6 @@ import { LogoStrip } from "@/components/sections/LogoStrip";
 import { ServicesList } from "@/components/sections/ServicesList";
 import { ServicesMarquee } from "@/components/sections/ServicesMarquee";
 import { StatsBand } from "@/components/sections/StatsBand";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { mediaUrl, PLACEHOLDERS } from "@/lib/media";
 import { getAboutPhotos, getReels, getFeaturedProjects, getLogos, getServices, getSettings, getStats, getTestimonials } from "@/lib/queries";
 
@@ -93,7 +92,7 @@ export default async function Home({ params }: HomeProps) {
       />
       <Hero calLink={settings?.cal_link} reels={hero} posterSrc={posterSrc} videoSrc={videoSrc} />
       <ServicesMarquee />
-      <ReelsWall reels={wall} />
+      {wall.length ? <ReelsWall reels={wall} /> : <section id="reels" hidden />}
       <LogoStrip logos={logos} />
       <About
         photos={photos}
@@ -107,7 +106,7 @@ export default async function Home({ params }: HomeProps) {
       <StatsBand videoSrc={videoSrc} posterSrc={posterSrc} stats={stats} />
       <ServicesList services={services} />
       <FeaturedWork projects={featured} />
-      <Testimonials testimonials={testimonials} />
+      {testimonials.length ? <Testimonials testimonials={testimonials} /> : <section id="testimonials" />}
       <ContactSection settings={settings} services={services} />
     </>
   );

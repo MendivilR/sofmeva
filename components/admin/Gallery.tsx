@@ -14,6 +14,10 @@ import { ConfirmDialog } from "./ConfirmDialog";
 import { useSave } from "./Toast";
 
 type Media = Tables<"project_media">;
+function mediaTitle(item: Media) {
+  return item.alt_en || item.caption_en || item.embed_url || item.storage_path || item.id;
+}
+
 function GalleryItem({ item }: { item: Media }) {
   const { save, pending, errors, toast } = useSave();
   const src = mediaUrl(item.storage_path);
@@ -35,10 +39,10 @@ function GalleryItem({ item }: { item: Media }) {
           <option value="">Default</option>
           {aspects.map(a => <option key={a}>{a}</option>)}
         </select>
-        <span id={"aspect-" + item.id}>{errors.aspect}</span>
+        <span role="alert" id={"aspect-" + item.id}>{errors.aspect}</span>
       </label>
       <div><button className="bg-lime">Save</button>
-        <ConfirmDialog title="Delete gallery item?" confirm={() => save(() => deleteMedia(item.id))} /></div>
+        <ConfirmDialog rowTitle={mediaTitle(item)} title="Delete gallery item?" confirm={() => save(() => deleteMedia(item.id))} /></div>
     </fieldset>
     {toast}
   </form>;
@@ -50,7 +54,7 @@ export function Gallery({ items, projectId }: { items: Media[]; projectId: strin
   const [url, setUrl] = useState("");
   return <fieldset disabled={pending} className="space-y-5">
     <legend className="text-xl font-bold">Gallery</legend>
-    <SortableList items={items} getId={item => item.id} renderItem={item => <GalleryItem item={item} />}
+    <SortableList getTitle={mediaTitle} items={items} getId={item => item.id} renderItem={item => <GalleryItem item={item} />}
       onReorder={ids => save(() => reorderMedia(projectId, ids))} />
     <p>Enter alt text in both languages before uploading an image or video.</p>
     <BilingualField key={alt.key} label="Alt" name="alt" errors={errors}

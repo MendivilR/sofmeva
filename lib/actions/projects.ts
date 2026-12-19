@@ -2,8 +2,7 @@
 
 import { run, nextOrder, type DB } from "@/lib/admin/run";
 import { z } from "zod";
-import { aspects, platforms, slugify, required, metric } from "@/lib/admin/project";
-import { parseEmbed } from "@/lib/embed";
+import { aspects, platforms, slugify, required, metric, slug, ownsPath, hasRealCover, validAlt, parseEmbed } from "@/lib/admin/project";
 import { PLACEHOLDERS } from "@/lib/media";
 
 const uuid = z.guid();
@@ -26,7 +25,7 @@ export async function createProject(input: unknown) {
 }
 
 const project = draft.extend({
-  id: uuid, slug: required.regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Use lowercase letters, digits and hyphens."),
+  id: uuid, slug,
   title_es: optional, summary_es: optional, role_en: optional, role_es: optional,
   challenge_en: optional, challenge_es: optional, approach_en: optional, approach_es: optional,
   results_en: optional, results_es: optional, seo_description_en: optional, seo_description_es: optional,
@@ -39,12 +38,34 @@ const project = draft.extend({
 
 export async function updateProject(input: unknown) {
   return run(project, input, async (db, { id, ...row }) => {
-    if (row.published && row.cover_image_path.startsWith("/placeholders/"))
+    if (row.published && !hasRealCover(row.cover_image_path))
       return { ok: false, fieldErrors: { cover_image_path: "Upload a cover image before publishing." } };
+    const { data: previous } = await db.from("projects").select("cover_image_path,cover_video_path")
+      .eq("id", id).single().throwOnError();
     const { error } = await db.from("projects").update(row).eq("id", id).select("id").single();
     if (error?.code === "23505") return slugError;
     if (error) throw error;
+    await removeUnused(db, id, [previous.cover_image_path, previous.cover_video_path]
+      .filter(path => path !== row.cover_image_path && path !== row.cover_video_path));
   });
+}
+
+async function removeUnused(db: DB, id: string, paths: (string | null)[]) {
+  const candidates = paths.filter((path): path is string => !!path && ownsPath(id, path));
+  if (!candidates.length) return;
+  try {
+    const { data: cover } = await db.from("projects").select("cover_image_path,cover_video_path")
+      .eq("id", id).single().throwOnError();
+    const { data: gallery } = await db.from("project_media").select("storage_path,poster_path")
+      .eq("project_id", id).throwOnError();
+    const unused = candidates.filter(path => path !== cover.cover_image_path && path !== cover.cover_video_path &&
+      !gallery.some(item => item.storage_path === path || item.poster_path === path));
+    if (!unused.length) return;
+    const { error } = await db.storage.from("media").remove([...new Set(unused)]);
+    if (error) throw error;
+  } catch (error) {
+    console.error("Failed to clean up project media", id, error);
+  }
 }
 
 async function clean(db: DB, id: string) {
@@ -70,7 +91,7 @@ export async function duplicateProject(id: string) {
     const bucket = db.storage.from("media");
     const paths = new Map<string, string>();
     async function copy(path: string) {
-      if (!path.startsWith("projects/" + source + "/")) return path;
+      if (!ownsPath(source, path)) return path;
       const cached = paths.get(path);
       if (cached) return cached;
       const target = path.replace(source, copyId);
@@ -145,7 +166,7 @@ const addition = z.union([
 
 export async function addMedia(input: unknown) {
   return run(addition, input, async (db, row) => {
-    if (row.kind !== "embed" && !row.storage_path.startsWith("projects/" + row.project_id + "/")) throw Error();
+    if (row.kind !== "embed" && !ownsPath(row.project_id, row.storage_path)) throw Error();
     await db.from("project_media").insert({ ...row, sort_order: await nextOrder(db, row.project_id) }).throwOnError();
   });
 }
@@ -156,7 +177,7 @@ export async function updateMedia(input: unknown) {
     alt_en: optional, alt_es: optional
   }), input, async (db, { id, ...row }) => {
     const { data } = await db.from("project_media").select("kind").eq("id", id).single().throwOnError();
-    if (data.kind !== "embed" && (!row.alt_en || !row.alt_es)) {
+    if (!validAlt(data.kind, row.alt_en, row.alt_es)) {
       const fieldErrors: Record<string, string> = {};
       if (!row.alt_en) fieldErrors.alt_en = "Required.";
       if (!row.alt_es) fieldErrors.alt_es = "Required.";
@@ -168,6 +189,8 @@ export async function updateMedia(input: unknown) {
 
 export async function deleteMedia(id: string) {
   return run(uuid, id, async (db, key) => {
-    await db.from("project_media").delete().eq("id", key).throwOnError();
+    const { data } = await db.from("project_media").delete().eq("id", key)
+      .select("project_id,storage_path,poster_path").single().throwOnError();
+    await removeUnused(db, data.project_id, [data.storage_path, data.poster_path]);
   });
 }

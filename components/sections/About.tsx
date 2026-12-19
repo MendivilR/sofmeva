@@ -1,6 +1,6 @@
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { PhotoCollage } from "./PhotoCollage";
-import { VideoDialog } from "@/components/ui/VideoDialog";
+import { VideoDialog } from "@/components/sections/Deferred";
 import type { AboutPhoto } from "@/lib/queries";
 import { useTranslations } from "next-intl";
 import { buttonClasses } from "@/components/ui/Button";

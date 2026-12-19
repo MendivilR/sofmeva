@@ -8,7 +8,7 @@ import { pick } from "@/lib/localize";
 import { mediaUrl } from "@/lib/media";
 import type { ProjectWithCategory } from "@/lib/queries";
 
-export function ProjectCard({ project, number }: { project: ProjectWithCategory; number: number }) {
+export function ProjectCard({ project, number, sizes }: { sizes?: string; project: ProjectWithCategory; number: number }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("work");
   const cover = mediaUrl(project.cover_image_path);
@@ -26,7 +26,7 @@ export function ProjectCard({ project, number }: { project: ProjectWithCategory;
     <article data-card className="h-full">
       <Link href={`/work/${project.slug}`}
         className="relative flex h-full flex-col justify-between overflow-hidden rounded-card bg-ink p-5 text-white focus-visible:outline-magenta">
-        {cover && <Image src={cover} alt="" fill sizes="(min-width: 768px) 65vw, 100vw" className="object-cover" />}
+        {cover && <Image src={cover} alt="" fill sizes={sizes ?? "(min-width: 1280px) 390px, (min-width: 1024px) 32vw, (min-width: 768px) 46vw, calc(100vw - 40px)"} className="object-cover" />}
         {video && <HoverVideo src={video} />}
         <div className="absolute inset-0 bg-linear-to-t from-ink via-transparent to-ink/65" />
         <div className="relative flex items-start justify-between gap-2">

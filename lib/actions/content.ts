@@ -2,17 +2,17 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { required, type Result } from "@/lib/admin/project";
+import messages from "@/messages/en.json";
+import { slug, required, type Result } from "@/lib/admin/project";
 import { collections, folders, type Collection } from "@/lib/admin/content";
 import { run, nextOrder, type DB } from "@/lib/admin/run";
 
 const id = z.guid();
 const optional = z.string().trim().transform(s => s || null);
 const flag = z.literal("on").optional().transform(s => s === "on");
-const published = flag;
+const published = z.enum(["on", "off"]).optional().transform(value => value === "on");
 const placeholder = { published, is_placeholder: flag };
 const caption = { caption_en: optional, caption_es: optional };
-const slug = required.regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Use lowercase letters, digits and hyphens.");
 const lines = z.string().transform(s => s.split("\n").map(line => line.trim()).filter(Boolean));
 const url = z.string().trim().pipe(z.union([z.literal(""), z.url({ protocol: /^https$/ })])).transform(s => s || null);
 
@@ -98,7 +98,9 @@ function writeContent(db: DB, value: z.infer<typeof content>, sort_order: number
 }
 
 export async function saveContent(table: Collection, rowId: string | null, input: unknown) {
-  return run(content, { table, id: rowId, fields: input }, async (db, value): Promise<Result | void> => {
+  const fields = rowId === null && table !== "categories" && input && typeof input === "object"
+    ? { published: "on", ...input } : input;
+  return run(content, { table, id: rowId, fields }, async (db, value): Promise<Result | void> => {
     const { id, table: collection, fields } = value;
     if (value.table === "reels" && value.fields.in_hero) {
       const query = db.from("reels").select("id", { count: "exact", head: true }).eq("in_hero", true);
@@ -133,7 +135,8 @@ export async function reorderContent(table: Collection, ids: string[]) {
 
 const settings = z.object({
   contact_email: required.pipe(z.email()), whatsapp_number: z.string().trim().regex(/^\d*$/, "Use digits only.").pipe(optional),
-  sms_number: optional, cal_link: z.string().trim().transform(s => s.replace(/^https:\/\/cal\.com\//i, "") || null),
+  sms_number: optional.refine(value => value === null || /^\+[1-9]\d{7,14}$/.test(value), messages.admin.sms),
+  cal_link: z.string().trim().transform(s => s.replace(/^https:\/\/cal\.com\//i, "") || null),
   instagram_url: url, tiktok_url: url, youtube_url: url, linkedin_url: url,
   available_for_work: flag, available_for_projects: flag, resume_path: nullable(file("site", /\.pdf$/i)),
   hero_video_path: nullable(video("site")), hero_poster_path: nullable(file("site")),

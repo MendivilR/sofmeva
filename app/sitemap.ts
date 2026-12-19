@@ -16,7 +16,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let projects;
   try {
     projects = await getProjects();
-  } catch {
+  } catch (error) {
+    console.error("Could not load sitemap projects", error);
     return pages;
   }
   return pages.concat(projects.flatMap(({ slug, updated_at }) => entries("/work/" + slug, updated_at)));

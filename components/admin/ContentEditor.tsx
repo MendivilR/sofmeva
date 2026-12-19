@@ -140,6 +140,11 @@ const placeholders: Partial<Record<Collection, string>> = {
   testimonials: "testimonial", brand_logos: "logo", reels: "reel", about_photos: "photo",
 };
 
+function rowTitle(row: Row) {
+  return String(row.title_en || row.label_en || row.author_name || row.name_en || row.name ||
+    row.caption_en || row.alt_en || row.video_path || row.id);
+}
+
 export function ContentList({ table, title, rows }: { table: Collection; title: string; rows: (Row & { id: string })[] }) {
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState("");
@@ -152,6 +157,7 @@ export function ContentList({ table, title, rows }: { table: Collection; title: 
     return <form data-id={id} onSubmit={event => {
       event.preventDefault();
       const input = Object.fromEntries(new FormData(event.currentTarget));
+      if (table !== "categories") input.published ??= "off";
       setEditing(id ?? "new");
       save(() => saveContent(table, id, input), () => {
         if (!id) setAdding(false);
@@ -166,9 +172,9 @@ export function ContentList({ table, title, rows }: { table: Collection; title: 
         </>}
         <Fields table={table} row={row} errors={issues} />
         <div className="flex flex-wrap gap-3">
-          {table !== "categories" && <PublishToggle name="published" label="Published" initial={!!row.published} />}
+          {table !== "categories" && <PublishToggle name="published" label="Published" initial={id === null || !!row.published} />}
           <button className="bg-ink text-white">Save</button>
-          {id ? <ConfirmDialog title={table === "categories" ?
+          {id ? <ConfirmDialog rowTitle={rowTitle(row)} title={table === "categories" ?
             "Delete this category? Its projects will be left without a category." : "Delete this item?"}
             confirm={() => save(() => deleteContent(table, id))} /> :
             <button type="button" onClick={() => setAdding(false)}>Cancel</button>}
@@ -180,7 +186,7 @@ export function ContentList({ table, title, rows }: { table: Collection; title: 
     <h1>{title}</h1>
     {table === "about_photos" && <p>Only the first 3 published photos are shown.</p>}
     {adding ? editor({}, null) : <button type="button" onClick={() => { setEditing(""); setAdding(true); }}>Add</button>}
-    <SortableList items={rows} getId={row => row.id} renderItem={row => editor(row, row.id)}
+    <SortableList getTitle={row => rowTitle(row)} items={rows} getId={row => row.id} renderItem={row => editor(row, row.id)}
       onReorder={ids => { if (!pending) save(() => reorderContent(table, ids)); }} />
     {toast}
   </>;

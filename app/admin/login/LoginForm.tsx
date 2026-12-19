@@ -47,7 +47,7 @@ export function LoginForm({ mode, code }: { mode: keyof typeof forms; code: stri
         >
           {button}
         </button>
-        <p role={mode === "forgot" ? "status" : "alert"} aria-live="polite">{message}</p>
+        <p aria-live="polite">{message}</p>
       </form>
       {mode === "login" ? (
         <Link className="underline" href="/admin/login?forgot=1">Forgot password</Link>
