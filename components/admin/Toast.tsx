@@ -22,7 +22,7 @@ export function useSave() {
       const result: Result = await action().catch(() => ({ ok: false as const, message: failure }));
       setErrors(result.ok ? {} : result.fieldErrors ?? {});
       setNotice(old => ({ key: old.key + 1, message: result.ok ? "Saved" : result.message ?? failure }));
-      if (result.ok) done(result.id);
+      if (result.ok) done?.(result.id);
     });
   }
   return { pending, errors, save, toast: notice.message && <Toast key={notice.key} message={notice.message} /> };
