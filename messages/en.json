@@ -57,6 +57,24 @@
     "note": "Every project is custom. Let's talk and I'll send you a quote.",
     "heading": "Five ways I can <em>help you grow</em>."
   },
+  "case": {
+    "client": "Client",
+    "year": "Year",
+    "role": "My role",
+    "platforms": "Platforms",
+    "challenge": "The challenge",
+    "approach": "The approach",
+    "results": "The results",
+    "tools": "Tools",
+    "prev": "Previous project",
+    "next": "Next project",
+    "back": "Back to all work",
+    "cta": "Want results like these?",
+    "openImage": "View image",
+    "close": "Close",
+    "playVideo": "Play video",
+    "metaTitle": "{title} · Sofia Mendivil"
+  },
   "work": {
     "eyebrow": "Selected work",
     "title": "Work that gets <em>watched</em>.",

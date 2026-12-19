@@ -57,6 +57,24 @@
     "note": "Cada proyecto es distinto. Hablemos y te envío una cotización.",
     "heading": "Cinco formas de <em>ayudarte a crecer</em>."
   },
+  "case": {
+    "client": "Cliente",
+    "year": "Año",
+    "role": "Mi rol",
+    "platforms": "Plataformas",
+    "challenge": "El reto",
+    "approach": "La estrategia",
+    "results": "Los resultados",
+    "tools": "Herramientas",
+    "prev": "Proyecto anterior",
+    "next": "Siguiente proyecto",
+    "back": "Volver a todo el trabajo",
+    "cta": "¿Quieres resultados así?",
+    "openImage": "Ver imagen",
+    "close": "Cerrar",
+    "playVideo": "Reproducir video",
+    "metaTitle": "{title} · Sofia Mendivil"
+  },
   "work": {
     "eyebrow": "Trabajo seleccionado",
     "title": "Trabajo que se <em>ve</em>.",
