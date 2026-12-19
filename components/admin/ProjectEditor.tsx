@@ -76,12 +76,12 @@ export function ProjectEditor({ project: p, categories }: { project: Tables<"pro
       <section className="grid gap-4 md:grid-cols-2">
         <div>
           {src && <Image unoptimized src={src} width={200} height={160} alt="Cover preview" />}
-          <MediaUploader projectId={p.id} kind="image" label="Cover image" onUploaded={setImage} error={errors.cover_image_path} />
+          <MediaUploader folder={"projects/" + p.id} kind="image" label="Cover image" onUploaded={setImage} error={errors.cover_image_path} />
         </div>
         <div>
           {clip && <><SmartVideo controls src={clip} className="max-h-52" />
             <button type="button" onClick={() => setVideo("")}>Remove video</button></>}
-          <MediaUploader projectId={p.id} kind="video" label="Cover video" onUploaded={setVideo} />
+          <MediaUploader folder={"projects/" + p.id} kind="video" label="Cover video" onUploaded={setVideo} />
         </div>
         <label>Cover aspect<select name="cover_aspect" defaultValue={p.cover_aspect}>
           {aspects.map(a => <option key={a}>{a}</option>)}

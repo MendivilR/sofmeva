@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export default function ProjectsLayout({ children }: { children: ReactNode }) {
+export default function AdminSection({ children }: { children: ReactNode }) {
   return <section className="mx-auto max-w-5xl space-y-6 text-ink
     [&_h1]:text-3xl [&_h2]:text-xl [&_h1]:font-bold [&_h2]:font-bold
     [&_button]:cursor-pointer [&_button]:rounded-full [&_button]:border [&_button]:px-4 [&_button]:py-2

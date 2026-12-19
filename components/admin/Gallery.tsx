@@ -55,7 +55,7 @@ export function Gallery({ items, projectId }: { items: Media[]; projectId: strin
     <p>Enter alt text in both languages before uploading an image or video.</p>
     <BilingualField key={alt.key} label="Alt" name="alt" errors={errors}
       onEdit={(en, es) => setAlt({ ...alt, en, es })} />
-    <MediaUploader projectId={projectId} label="Upload gallery media" disabled={!alt.en.trim() || !alt.es.trim()}
+    <MediaUploader folder={"projects/" + projectId} label="Upload gallery media" disabled={!alt.en.trim() || !alt.es.trim()}
       onUploaded={path => save(() => addMedia({
         project_id: projectId, kind: path.endsWith(".mp4") ? "video" : "image",
         storage_path: path, alt_en: alt.en, alt_es: alt.es
