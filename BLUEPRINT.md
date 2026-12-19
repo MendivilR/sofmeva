@@ -109,8 +109,9 @@ Escala (rem): 0.875 · 1 · 1.125 · 1.5 · 2.25 · 3.5 · 5.5 · 8 · 10 (solo 
 - **"Stickers"**: pastillas lima rotadas −4° con texto corto ("7M+ views", "Available for projects").
 - **Video primero**: tarjetas de proyecto con video mudo en loop al hacer hover (desktop) o al entrar en viewport (móvil). Formatos verticales 9:16 respetados.
 - **Movimiento**: entradas con fade + translate 24 px, 400 ms, ease-out; titulares con reveal por línea. Todo respeta `prefers-reduced-motion` (sin animación y videos en pausa con poster).
-- **Fotografía**: retrato de Sofia en about con marco recortado y sticker encima.
+- **Fotografía**: en About, collage tipo scrapbook con las fotos de `about_photos`; si no hay, el retrato (`about_photo_path`) como polaroid única con sticker encima.
 - **Bordes**: radios pequeños (4 px) en tarjetas; botones en pastilla (999 px).
+- **Dirección "Home creativa" (aprobada 2026-12-19, referencia visual: `docs/design/home-creative.jpg`)**: la Home se siente como un feed. Reels reales en marcos de celular, muros de video vertical, collage tipo scrapbook, stickers redondos y rotados, tipografía gigante. Más video que foto, siempre con poster y respetando reduced motion. Los marcos de celular usan radio 34 px y las tarjetas de reel 22 px (excepción al radio de 4 px). Texto blanco sobre video o foto siempre con degradado inferior `ink` para contraste.
 
 ### 3.4 Voz
 
@@ -218,7 +219,7 @@ sofmeva/
 │  ├─ validation.ts       # esquemas zod
 │  └─ localize.ts         # pick(row, 'title', locale)
 ├─ supabase/
-│  ├─ migrations/0001_init.sql
+│  ├─ migrations/0001_init.sql, 0002_creative_home.sql (paso 07b)
 │  └─ seed.sql
 ├─ tests/ (unit/, e2e/)
 ├─ .github/workflows/ (ci.yml, claude-review.yml)
@@ -240,17 +241,19 @@ Todo el contenido bilingüe usa **columnas pares `_en` / `_es`** (más simple de
 | Tabla | Campos | Notas |
 |---|---|---|
 | `admins` | `user_id uuid PK → auth.users(id)` | Quién es admin. Una fila: Sofia |
-| `site_settings` | `id smallint PK default 1 check (id = 1)`, `contact_email text not null`, `whatsapp_number text` (E.164 sin `+`, ej. `13475551234`), `sms_number text` (E.164 con `+`), `cal_link text` (ej. `sofmeva/intro-call`), `instagram_url`, `tiktok_url`, `youtube_url`, `linkedin_url text`, `resume_path text` (PDF en storage), `hero_video_path text`, `hero_poster_path text`, `about_photo_path text`, `available_for_work boolean default true`, `available_for_projects boolean default true`, `updated_at timestamptz` | Fila única editable en Settings |
+| `site_settings` | `id smallint PK default 1 check (id = 1)`, `contact_email text not null`, `whatsapp_number text` (E.164 sin `+`, ej. `13475551234`), `sms_number text` (E.164 con `+`), `cal_link text` (ej. `sofmeva/intro-call`), `instagram_url`, `tiktok_url`, `youtube_url`, `linkedin_url text`, `resume_path text` (PDF en storage), `hero_video_path text`, `hero_poster_path text`, `about_photo_path text`, `intro_video_path text`, `intro_poster_path text` (video de 30 s de Sofia), `available_for_work boolean default true`, `available_for_projects boolean default true`, `updated_at timestamptz` | Fila única editable en Settings |
 | `stats` | `id uuid PK`, `value text not null` ("7M+"), `label_en text not null`, `label_es text`, `sort_order int default 0`, `published boolean default true` | |
-| `services` | `id uuid PK`, `slug text unique`, `title_en`, `title_es`, `description_en`, `description_es text`, `deliverables_en text[]`, `deliverables_es text[]`, `sort_order int`, `published boolean default true` | |
+| `services` | `id uuid PK`, `slug text unique`, `title_en`, `title_es`, `description_en`, `description_es text`, `deliverables_en text[]`, `deliverables_es text[]`, `preview_video_path text`, `preview_poster_path text` (video que flota al pasar el mouse), `sort_order int`, `published boolean default true` | |
 | `categories` | `id uuid PK`, `slug text unique`, `name_en text not null`, `name_es text`, `sort_order int` | Filtros de `/work` |
 | `projects` | `id uuid PK`, `slug text unique not null`, `title_en text not null`, `title_es text`, `client text`, `category_id uuid → categories(id) on delete set null`, `year smallint`, `platforms text[]` (`tiktok`,`youtube`,`instagram`,`print`,`web`), `role_en`, `role_es text`, `summary_en text not null`, `summary_es text`, `challenge_en`, `challenge_es`, `approach_en`, `approach_es`, `results_en`, `results_es text`, `metrics jsonb default '[]'` (`[{value:"2.3M", label_en:"views", label_es:"vistas"}]`), `tools text[]`, `cover_image_path text not null`, `cover_video_path text`, `cover_aspect text default '4:5' check in ('9:16','4:5','1:1','16:9')`, `featured boolean default false`, `published boolean default false`, `sort_order int default 0`, `seo_description_en`, `seo_description_es text`, `created_at`, `updated_at timestamptz` | `featured` → aparece en Home (máx. 6) |
 | `project_media` | `id uuid PK`, `project_id uuid → projects(id) on delete cascade`, `kind text check in ('image','video','embed')`, `storage_path text`, `embed_url text`, `poster_path text`, `aspect text`, `alt_en`, `alt_es`, `caption_en`, `caption_es text`, `sort_order int` | `check`: `image/video` requieren `storage_path`; `embed` requiere `embed_url` |
 | `testimonials` | `id uuid PK`, `quote_en text not null`, `quote_es text`, `author_name text not null`, `author_role text`, `company text`, `avatar_path text`, `is_placeholder boolean default false`, `published boolean default true`, `sort_order int` | |
 | `brand_logos` | `id uuid PK`, `name text not null`, `logo_path text not null`, `url text`, `is_placeholder boolean default false`, `published boolean default true`, `sort_order int` | |
+| `reels` | `id uuid PK`, `video_path text not null`, `poster_path text not null`, `platform text not null check in ('tiktok','instagram','youtube')`, `views text` ("2.3M"), `caption_en text`, `caption_es text`, `post_url text`, `in_hero boolean default false`, `is_placeholder boolean default false`, `published boolean default true`, `sort_order int default 0` | Videos verticales 9:16 del hero y del muro de reels |
+| `about_photos` | `id uuid PK`, `image_path text not null`, `caption_en text`, `caption_es text`, `alt_en text`, `alt_es text`, `is_placeholder boolean default false`, `published boolean default true`, `sort_order int default 0` | Polaroids del About (máx. 3 en la Home) |
 | `messages` | `id uuid PK`, `name text not null`, `email text not null`, `company text`, `inquiry_type text check in ('project','job','other')`, `services text[]`, `message text not null`, `locale text check in ('en','es')`, `status text default 'new' check in ('new','read','replied','archived')`, `email_sent boolean default false`, `ip_hash text`, `created_at timestamptz default now()` | Bandeja del admin |
 
-Índices: `projects(published, featured, sort_order)`, `projects(category_id)`, `project_media(project_id, sort_order)`, `messages(status, created_at desc)`, `messages(ip_hash, created_at)`.
+Índices: `reels(published, sort_order)`, `about_photos(published, sort_order)`, `projects(published, featured, sort_order)`, `projects(category_id)`, `project_media(project_id, sort_order)`, `messages(status, created_at desc)`, `messages(ip_hash, created_at)`.
 Trigger `set_updated_at()` en `projects` y `site_settings`.
 
 ### 6.2 Seguridad (RLS)
@@ -264,7 +267,7 @@ $$;
 
 | Tabla | `select` anónimo | `insert/update/delete` |
 |---|---|---|
-| `projects`, `services`, `stats`, `testimonials`, `brand_logos` | `published = true` | `is_admin()` |
+| `projects`, `services`, `stats`, `testimonials`, `brand_logos`, `reels`, `about_photos` | `published = true` | `is_admin()` |
 | `project_media` | si su proyecto está publicado | `is_admin()` |
 | `categories`, `site_settings` | `true` | `is_admin()` (settings: solo `update`) |
 | `messages` | **ninguno** | `select/update/delete`: `is_admin()`; `insert`: solo service role (acción de contacto) |
@@ -278,7 +281,7 @@ Bucket **`media`** público (lectura). Políticas de `storage.objects`: `insert/
 
 ### 6.4 Seed
 
-`supabase/seed.sql` inserta: `site_settings` con valores de ejemplo, los 5 servicios con el copy de la sección 9, stats (`7M+ views`, `1.1M+ likes`, `5 services`, `2 languages`), 4 categorías (`social-media`, `content-creation`, `graphic-design`, `photography`), 3 testimonios y 6 logos con `is_placeholder = true`, y 3 proyectos de ejemplo `published = false`.
+`supabase/seed.sql` inserta: `site_settings` con valores de ejemplo, los 5 servicios con el copy de la sección 9, stats (`7M+ views`, `1.1M+ likes`, `5 services`, `2 languages`), 4 categorías (`social-media`, `content-creation`, `graphic-design`, `photography`), 3 testimonios y 6 logos con `is_placeholder = true`, y 3 proyectos de ejemplo `published = false`. El paso 07b añade a `seed.sql` 6 reels (3 con `in_hero = true`) y 3 fotos de About con `is_placeholder = true` y `published = true`, apuntando a placeholders locales de `public/placeholders/`.
 
 ---
 
@@ -304,17 +307,20 @@ Redirecciones: `www.sofmeva.com → sofmeva.com` (301, en Vercel). Slug inexiste
 
 ### 8.1 Home (`/`)
 
+El orden y el contenido de las secciones los fija esta tabla; `docs/design/home-creative.jpg` solo fija el estilo visual (su orden de secciones no aplica).
+
 | # | Sección | Contenido | Fondo |
 |---|---|---|---|
 | 1 | **Header** | Logo-wordmark "Sofia Mendivil", nav (Work, Services, About, Contact), selector EN/ES, botón "Book a call" | Transparente sobre hero → crema al hacer scroll |
-| 2 | **Hero** | Video loop a pantalla completa (`hero_video_path`, poster de respaldo), titular gigante, subtítulo, 2 CTAs (Book a call / See my work), sticker "7M+ views" | Ink + overlay 40 % |
-| 3 | **Marquee** | Servicios en mayúsculas desplazándose | Lima |
+| 2 | **Hero** | Titular gigante, subtítulo, 2 CTAs (Book a call / See my work) a la izquierda; a la derecha `PhoneStack`: hasta 3 reels (`in_hero`) en marcos de celular rotados (−8°, 0°, +7°) con badge de plataforma, `@sofmeva` y caption; sticker redondo "7M+ views" y sticker magenta "EN · ES" (texto `white` en negrita: crema sobre magenta no pasa AA en texto pequeño); botón pausa/play. Si no hay reels publicados: un solo `PhoneFrame` central con `hero_video_path`/`hero_poster_path` (o `/placeholders/hero-loop.mp4` y `/placeholders/hero-poster.jpg`). Móvil: solo el celular central bajo el titular | Ink |
+| 3 | **Marquee** | Servicios en mayúsculas desplazándose; banda rotada −1.5° con borde ink y separadores ✦/& en Instrument Serif italic `magenta-deep` | Lima |
+| 3b | **Reels wall** | Titular "Made for the *feed*." + subtítulo; fila horizontal desplazable (scroll-snap, arrastre/teclado) de reels 9:16 en autoplay en viewport, alternando desfase vertical en desktop; cada uno con badge de plataforma y vistas grandes; link al post original si hay `post_url`. Se oculta si no hay reels | Crema |
 | 4 | **Logos** | Tira de logos de marcas (placeholders hasta que lleguen) | Crema |
-| 5 | **About** | Retrato, titular, bio corta, 3 bullets de credenciales, chips de disponibilidad (projects / team roles), botón "Download résumé" | Crema |
-| 6 | **Stats** | 4 números gigantes con contador animado | Ink |
-| 7 | **Services** | 5 tarjetas numeradas (01–05) con título, descripción y entregables; nota "No fixed prices" | Crema |
-| 8 | **Featured work** | Hasta 6 proyectos `featured`, grid editorial asimétrico, video en hover; botón "See all work" | Crema |
-| 9 | **Testimonials** | Carrusel/grid de citas grandes en Instrument Serif italic | Magenta, texto crema |
+| 5 | **About** | Collage scrapbook: hasta 3 `about_photos` como polaroids (si no hay ninguna, el retrato `about_photo_path` como polaroid única) (marco blanco, cinta lima/magenta, caption en serif italic, rotaciones −5°, +6°, +3°) + sticker; titular, bio, 3 bullets, chips de disponibilidad, "Download résumé" y "Watch my 30-sec intro" (abre `<dialog>` con el video con controles) si hay `intro_video_path` | Crema |
+| 6 | **Stats** | 4 números gigantes en lima con contador animado sobre video de fondo (`hero_video_path` o placeholder; en Settings este campo se llama "Background video (hero fallback + stats)") con capa ink 72 %; ningún número desborda su columna | Ink + video |
+| 7 | **Services** | Lista editorial de 5 filas: número serif lima, título enorme, descripción y entregables. Con puntero fino, al hover/focus la fila pasa a Instrument Serif italic lima y aparece flotando un video 9:16 rotado 6° (`preview_video_path`); nota "No fixed prices" al final | Ink |
+| 8 | **Featured work** | Mosaico bento de 12 columnas (hasta 6 `featured`): número gigante 01–06, sticker lima con la primera métrica, título y categoría sobre degradado; al hover círculo magenta "Play" (texto `white` en negrita) y el video arranca en la tarjeta; botón "See all work". Móvil: una columna | Crema |
+| 9 | **Testimonials** | Carrusel de una cita gigante a la vez (Instrument Serif italic), avatar, botones anterior/siguiente e indicadores; comilla decorativa enorme al fondo. Sin autoplay | Magenta, texto crema |
 | 10 | **Contact** | Titular, 4 vías: Book a call (Cal.com popup), WhatsApp, SMS, Email; formulario a la derecha | Ink |
 | 11 | **Footer** | Wordmark gigante, redes, email, "Based in Brooklyn, NY", © año | Ink |
 | — | **Barra móvil fija** | "Book a call" + icono WhatsApp, visible < 768 px tras pasar el hero | Lima |
@@ -414,6 +420,29 @@ ES: `GESTIÓN DE REDES ✦ CREACIÓN DE CONTENIDO ✦ DISEÑO GRÁFICO ✦ FOTOG
 | 03 | Graphic Design / Diseño gráfico | Scroll-stopping graphics, carousels and campaign assets that look like your brand. | Gráficos, carruseles y piezas de campaña que detienen el scroll y se ven como tu marca. | Social graphics, Carousels, Campaign assets, Brand templates / Gráficos para redes, Carruseles, Piezas de campaña, Plantillas de marca |
 | 04 | Photography / Fotografía | Product, lifestyle and portrait photography with an editorial eye. | Fotografía de producto, lifestyle y retrato con mirada editorial. | Product shoots, Lifestyle sessions, Retouching / Sesiones de producto, Sesiones lifestyle, Retoque |
 | 05 | Writing / Redacción | Captions, scripts and copy in English and Spanish that sound human and sell. | Captions, guiones y textos en inglés y español que suenan humanos y venden. | Captions, Video scripts, Campaign copy, Translation & transcreation / Captions, Guiones de video, Copy de campaña, Traducción y transcreación |
+
+### 9.7b Home creativa (paso 07b)
+
+`services.title` ("What I do") se mantiene como eyebrow; `services.heading` es el titular nuevo.
+
+| Clave | EN | ES |
+|---|---|---|
+| `services.heading` | Five ways I can *help you grow*. | Cinco formas de *ayudarte a crecer*. |
+| `reels.title` | Made for the *feed*. | Hecho para el *feed*. |
+| `reels.subtitle` | Short-form videos that brands actually post, and people actually watch. | Videos cortos que las marcas sí publican y la gente sí ve. |
+| `reels.views` | views | vistas |
+| `reels.regionLabel` | Reels, scroll sideways | Reels, desliza de lado |
+| `reels.openPost` | Watch on {platform} | Ver en {platform} |
+| `hero.handle` | @sofmeva | @sofmeva |
+| `hero.languages` | EN · ES | EN · ES |
+| `about.introCta` | Watch my 30-sec intro | Mira mi intro de 30 s |
+| `about.introTitle` | Sofia's intro | Intro de Sofia |
+| `about.close` | Close | Cerrar |
+| `about.origin` | MX → NYC | MX → NYC |
+| `work.play` | Play | Play |
+| `testimonials.prev` | Previous testimonial | Testimonio anterior |
+| `testimonials.next` | Next testimonial | Siguiente testimonio |
+| `testimonials.goTo` | Show testimonial {n} | Ver testimonio {n} |
 
 ### 9.8 Featured work y /work
 
@@ -529,10 +558,12 @@ Placeholders del seed (`is_placeholder = true`, se reemplazan desde el admin):
 | `Counter` | Anima números (parsea "7M+" → 0 a 7 + "M+") |
 | `LanguageSwitcher` | Cambia EN/ES conservando la ruta actual (next-intl `usePathname`/`useRouter`) |
 | `Lightbox` | Imagen a pantalla completa, cierre con Esc, foco atrapado |
+| `PhoneFrame` | Marco de celular 9:16 (radio 34 px, borde ink 6 px, sombra) que envuelve un `SmartVideo` con badge de plataforma y overlay de handle/caption |
+| `VideoDialog` | `<dialog>` nativo con video con controles, cierre con Esc y botón, devuelve el foco al disparador |
 
 ### 10.2 Secciones (`components/sections/`)
 
-`SiteHeader`, `MobileCtaBar`, `Hero`, `ServicesMarquee`, `LogoStrip`, `About`, `StatsBand`, `ServicesGrid`, `FeaturedWork`, `Testimonials`, `ContactSection`, `ContactForm` (client), `ContactChannels`, `CalButton` (client, `@calcom/embed-react` en modo popup, namespace `intro`, tema claro con `brandColor` magenta), `SiteFooter`.
+`SiteHeader`, `MobileCtaBar`, `Hero` (con `PhoneStack`), `ServicesMarquee`, `ReelsWall`, `LogoStrip`, `About` (con `PhotoCollage`), `StatsBand`, `ServicesList` (reemplaza a `ServicesGrid`), `FeaturedWork` (bento), `Testimonials` (carrusel), `ContactSection`, `ContactForm` (client), `ContactChannels`, `CalButton` (client, `@calcom/embed-react` en modo popup, namespace `intro`, tema claro con `brandColor` magenta), `SiteFooter`.
 
 ### 10.3 Trabajo (`components/work/`)
 
@@ -554,12 +585,14 @@ Placeholders del seed (`is_placeholder = true`, se reemplazan desde el admin):
 | **Projects** | Lista con portada, estado y `featured`; arrastrar para ordenar; crear, editar, duplicar, eliminar (con confirmación) |
 | **Project editor** | Campos bilingües (título, rol, resumen, reto, estrategia, resultados, SEO), cliente, categoría, año, plataformas, herramientas, métricas (lista editable), portada (imagen obligatoria + video opcional + aspect), galería (subir imágenes/videos, pegar URL de YouTube/TikTok, reordenar, alt bilingüe), toggles `featured` y `published`, slug autogenerado editable, botón "Preview" que abre `/work/[slug]` |
 | **Messages** | Bandeja con filtros (`new`, `read`, `replied`, `archived`) y tipo; al abrir se marca `read`; botones "Reply by email" (`mailto:` con asunto), "Mark replied", "Archive", "Delete" |
-| **Services** | Editar los 5 servicios, entregables, orden, publicar/ocultar |
+| **Services** | Editar los 5 servicios, entregables, video de preview (hover), orden, publicar/ocultar |
 | **Stats** | Editar valor y etiquetas, orden |
 | **Testimonials** | CRUD; aviso visible en los que siguen siendo placeholder |
 | **Logos** | Subir logos (SVG/PNG), orden, publicar; aviso de placeholders |
 | **Categories** | CRUD de categorías del filtro |
-| **Settings** | Email de contacto, WhatsApp, SMS, link de Cal.com, redes, CV (PDF), video y poster del hero, foto de about, toggles de disponibilidad |
+| **Reels** | Subir video + poster, plataforma, vistas, caption bilingüe, link al post, marcar "en el hero" (máx. 3), ordenar, publicar; aviso de placeholders |
+| **About photos** | Subir fotos del collage, caption y alt bilingües, ordenar (máx. 3 se muestran), publicar |
+| **Settings** | Email de contacto, WhatsApp, SMS, link de Cal.com, redes, CV (PDF), video de fondo (respaldo del hero + Stats) y poster, foto de about (respaldo del collage), video intro de 30 s y su poster, toggles de disponibilidad |
 
 Toda acción: valida con zod → escribe con el cliente autenticado (RLS) → `revalidatePath('/', 'layout')` → toast de confirmación. Errores visibles en el campo correspondiente.
 
@@ -742,13 +775,14 @@ Cada paso = **una tarea de Codex = una rama `codex/step-NN-<slug>` = un PR**. Ca
 | 5 | **Layout público**: `SiteHeader`, `MobileCtaBar`, `SiteFooter`, skip link, `not-found` | WHEN el viewport es < 768 px y se pasa el hero THE SYSTEM SHALL mostrar la barra fija con "Book a call" | `pnpm test:e2e -- layout` |
 | 6 | **Home parte 1**: Hero (video + poster), Marquee, LogoStrip, About, StatsBand, con datos de BD | WHEN `prefers-reduced-motion: reduce` THE SYSTEM SHALL mostrar el poster sin reproducir video y sin animar el marquee | `pnpm test:e2e -- home-hero` |
 | 7 | **Home parte 2**: ServicesGrid, FeaturedWork (máx. 6 `featured`), Testimonials | WHEN hay 8 proyectos `featured` publicados THE SYSTEM SHALL mostrar los 6 primeros por `sort_order` | `pnpm test -- featured && pnpm build` |
+| 7b | **Home creativa** (§3.3, §8.1, §9.7b): migración `0002_creative_home.sql` (`reels`, `about_photos`, columnas nuevas, RLS) y datos placeholder en `seed.sql`, `PhoneStack` en el hero, `ReelsWall`, `ServicesList`, bento en `FeaturedWork`, collage + `VideoDialog` en About, stats sobre video, carrusel de testimonios; e2e con datos en el job de BD del CI | WHEN hay reels publicados THE SYSTEM SHALL mostrar en el hero hasta 3 reels: primero los `in_hero` por `sort_order` y, si hay menos de 3, completar con los primeros del resto; el resto va al muro, sin repetir; WHEN `prefers-reduced-motion: reduce` THE SYSTEM SHALL no reproducir ningún video de la Home | `pnpm test -- reels && pnpm test:e2e -- home-creative home-hero` |
 | 8 | **/work**: grid masonry, `CategoryFilter` por query param, `SmartVideo` en tarjetas | WHEN se visita `/work?category=photography` THE SYSTEM SHALL listar solo proyectos de esa categoría y marcar el chip activo | `pnpm test:e2e -- work-filter` |
 | 9 | **/work/[slug]**: cabecera, métricas, bloques, galería, embeds con fachada, lightbox, pager, CTA | WHEN el slug no existe o no está publicado THE SYSTEM SHALL responder 404 | `pnpm test:e2e -- case-study` |
 | 10 | **Contacto**: `ContactForm` + acción (zod, honeypot, trampa de tiempo, rate limit, insert, Resend, emails React Email) + `ContactChannels` | WHEN se envía un formulario válido THE SYSTEM SHALL guardar una fila en `messages` y llamar a Resend 2 veces; WHEN llega el 4.º envío del mismo IP en 10 min THE SYSTEM SHALL responder `rateLimited` sin guardar | `pnpm test -- contact` (Resend mockeado) |
 | 11 | **Cal.com, WhatsApp, SMS, email + eventos de analítica** | WHEN se pulsa "Book a call" con `cal_link` configurado THE SYSTEM SHALL abrir el popup de Cal.com y registrar `cta_book` | `pnpm test:e2e -- cta` |
 | 12 | **Admin: auth**: login, logout, reset, layout protegido, `noindex` | WHEN un usuario sin sesión visita `/admin` THE SYSTEM SHALL redirigir a `/admin/login`; WHEN un usuario autenticado que no está en `admins` entra THE SYSTEM SHALL cerrar su sesión y mostrar "Not authorized" | `pnpm test:e2e -- admin-auth` |
 | 13 | **Admin: proyectos y medios**: lista ordenable, editor bilingüe, `MediaUploader`, embeds, publicar, preview, revalidación | WHEN Sofia publica un proyecto THE SYSTEM SHALL mostrarlo en `/work` en la siguiente carga sin redeploy | `pnpm test:e2e -- admin-projects` |
-| 14 | **Admin: mensajes, servicios, stats, testimonios, logos, categorías, settings, dashboard** | WHEN Sofia abre un mensaje `new` THE SYSTEM SHALL cambiar su estado a `read` | `pnpm test:e2e -- admin-content` |
+| 14 | **Admin: mensajes, servicios, stats, testimonios, logos, reels, fotos de About, categorías, settings, dashboard** | WHEN Sofia abre un mensaje `new` THE SYSTEM SHALL cambiar su estado a `read` | `pnpm test:e2e -- admin-content` |
 | 15 | **SEO**: metadata por página, hreflang, sitemap, robots, OG image, JSON-LD | WHEN se pide `/sitemap.xml` THE SYSTEM SHALL incluir Home, Work y cada proyecto publicado en EN y ES; `/robots.txt` SHALL incluir `Disallow: /admin` | `pnpm test -- seo && pnpm build` |
 | 16 | **Calidad**: pase de accesibilidad y rendimiento, CI en GitHub Actions | WHEN se audita la Home móvil en la preview THE SYSTEM SHALL obtener Performance ≥ 85 y Accessibility ≥ 95 | `pnpm dlx @lhci/cli autorun --collect.url=$PREVIEW_URL` (fijar versión de `@lhci/cli` del registry ese día) |
 | 17 | **Lanzamiento**: Vercel prod, dominio `sofmeva.com`, Resend verificado, Cal.com, usuario admin, contenido real cargado por Sofia | WHEN se visita `https://sofmeva.com` THE SYSTEM SHALL responder 200 con HTTPS y `www` SHALL redirigir 301 al apex | `curl -sfI https://sofmeva.com && curl -sI https://www.sofmeva.com \| grep -q "308\|301"` |
@@ -756,7 +790,10 @@ Cada paso = **una tarea de Codex = una rama `codex/step-NN-<slug>` = un PR**. Ca
 ### 16.1 Checklist de contenido que Sofia debe entregar (no bloquea el desarrollo)
 
 - [ ] Video para el hero (10–20 s, vertical u horizontal) y foto para el poster
-- [ ] Retrato para About
+- [ ] Retrato para About y 3 fotos personales para el collage (con caption corto)
+- [ ] 6–9 reels verticales (9:16, 10–30 s, MP4) con plataforma, vistas y link al post; 3 marcados para el hero
+- [ ] Video intro de 30 s de Sofia hablando a cámara (opcional)
+- [ ] Un video corto por servicio para el hover de la lista de servicios (opcional)
 - [ ] CV en PDF (EN; ES opcional)
 - [ ] 6–12 proyectos: portada, videos/links, cliente, año, rol, resultados
 - [ ] Testimonios reales (reemplazan placeholders)
@@ -825,7 +862,7 @@ Verificación: pnpm test -- i18n && pnpm build
 **Paso 04 — Supabase: esquema, RLS, storage, seed**
 ```text
 Paso 04 (§16 fila 4, §6 completa, §12.1).
-- supabase init; supabase/migrations/0001_init.sql con: las 10 tablas de §6.1 (columnas, checks, defaults y FKs exactos), índices, trigger set_updated_at, función is_admin(), RLS habilitado y políticas de §6.2, bucket "media" con límite 50 MB, tipos permitidos y políticas de §6.3.
+- supabase init; supabase/migrations/0001_init.sql con: las 10 tablas de §6.1 que existen en la 0001 (todas menos reels y about_photos, que llegan en la 0002 del paso 07b) (columnas, checks, defaults y FKs exactos), índices, trigger set_updated_at, función is_admin(), RLS habilitado y políticas de §6.2, bucket "media" con límite 50 MB, tipos permitidos y políticas de §6.3.
 - supabase/seed.sql según §6.4 con los textos de §9.6, §9.7 y §9.10.
 - lib/supabase/server.ts (SSR con cookies, @supabase/ssr), browser.ts, admin.ts (service role, import 'server-only'), types.ts generado.
 - lib/queries.ts con lecturas públicas: getSettings, getStats, getServices, getCategories, getFeaturedProjects(limit 6), getProjects(categorySlug?), getProjectBySlug, getTestimonials, getLogos.
@@ -859,6 +896,24 @@ Paso 07 (§16 fila 7, §8.1 filas 7–9, §9.7, §9.8, §9.10, §10.3 ProjectCar
 - Lógica de selección de destacados en una función pura con test.
 - tests/unit/featured.test.ts: con 8 proyectos featured publicados devuelve los 6 primeros por sort_order.
 Verificación: pnpm test -- featured && pnpm build
+```
+
+**Paso 07b — Home creativa**
+```text
+Paso 07b (§16 fila 7b, §3.3 "Home creativa", §6.1 reels/about_photos, §8.1, §9.7b, §10.1 PhoneFrame/VideoDialog, §10.2). Referencia visual obligatoria: docs/design/home-creative.jpg. Solo fija el estilo: el orden y el contenido de las secciones los manda §8.1 (incluida LogoStrip). Las notas punteadas numeradas son anotaciones, no se construyen; contact no entra en este paso.
+- supabase/migrations/0002_creative_home.sql: tablas reels y about_photos con RLS como §6.2, columnas nuevas en site_settings y services, índices. Los datos placeholder (6 reels, 3 con in_hero; 3 about_photos, published = true, is_placeholder = true) van en supabase/seed.sql, no en la migración, apuntando a public/placeholders/. Regenerar lib/supabase/types.ts. Queries getReels() y getAboutPhotos() en lib/queries.ts.
+- Función pura splitReels(reels) en lib/reels.ts → { hero: hasta 3 (primero los in_hero por sort_order; si hay menos de 3, se completa con los primeros del resto), wall: el resto, sin repetir }. tests/unit/reels.test.ts cubre 0, 1, 3 y 4 marcados, y 2 reels en total.
+- Componentes y secciones según §8.1 filas 2–9: PhoneFrame, PhoneStack, ReelsWall, ServicesList (reemplaza ServicesGrid), FeaturedWork bento, PhotoCollage + VideoDialog en About, StatsBand sobre video (arregla el desborde de "1.1M+" en 1024–1440 px), Testimonials carrusel. Reutiliza SmartVideo (reduced motion = poster, sin reproducir), HoverVideo, Counter, Sticker.
+- Placeholders: genera en public/placeholders/ 6 posters 9:16 y 3 fotos 4:5 para el collage, y usa hero-loop.mp4 como video; nada de assets externos.
+- Rendimiento: preload="none" en todos los videos menos el celular central del hero; solo se reproduce lo que está en viewport; en móvil, máximo 2 videos reproduciéndose a la vez. El poster del celular central es la imagen LCP (next/image con preload y fetchPriority="high").
+- Contraste: texto pequeño sobre magenta (sticker "EN · ES", círculo "Play") en white negrita.
+- Accesibilidad: el muro es una región con aria-label y foco por teclado; el carrusel tiene botones con aria-label y región aria-live="polite"; VideoDialog con Esc y foco devuelto; texto blanco sobre video con degradado.
+- CI: en el job "Database (RLS)", después de db reset, exporta NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY de `pnpm supabase status -o env`, instala Chromium de Playwright y corre `pnpm build && pnpm test:e2e -- home-creative home-hero`.
+- Cambia hero.pause/hero.play en EN/ES a "Pause videos"/"Play videos" y "Pausar videos"/"Reproducir videos" (ya no es un fondo) y ajusta los selectores de los specs.
+- Sin reels publicados (prod recién lanzado o local sin Supabase), el hero muestra un solo PhoneFrame central con hero_video_path/hero_poster_path o los placeholders hero-loop.mp4/hero-poster.jpg.
+- Actualiza tests/e2e/home-hero.spec.ts al hero nuevo: con reduced motion ningún video de PhoneStack se reproduce y el marquee no anima; con movimiento, el botón pausa/play del hero pausa los reels; el poster del celular central lleva fetchpriority="high"; sin Supabase (0 reels) hay exactamente 1 video en #hero. El caso de 0 reels hace test.skip cuando NEXT_PUBLIC_SUPABASE_URL está definida, y los casos con datos del seed hacen test.skip cuando no lo está (así pasan local y CI).
+- tests/e2e/home-creative.spec.ts: con datos del seed, el hero muestra 3 reels y el muro el resto sin repetir; con reducedMotion "reduce" ningún video de la Home está reproduciéndose; el carrusel cambia de cita con el botón Next.
+Verificación: pnpm test -- reels && pnpm test:e2e -- home-creative home-hero
 ```
 
 **Paso 08 — /work**
@@ -920,8 +975,8 @@ Verificación: pnpm test:e2e -- admin-projects
 
 **Paso 14 — Admin: resto de pantallas**
 ```text
-Paso 14 (§16 fila 14, §11 filas Dashboard, Messages, Services, Stats, Testimonials, Logos, Categories, Settings).
-- Dashboard, bandeja de mensajes (filtros por status y tipo, abrir marca read, Reply by email con mailto, Mark replied, Archive, Delete), CRUD de servicios, stats, testimonios (aviso de placeholder), logos (aviso de placeholder), categorías, y Settings (todos los campos de site_settings, subida de CV, video y poster del hero, foto de about).
+Paso 14 (§16 fila 14, §11 filas Dashboard, Messages, Services, Stats, Testimonials, Logos, Reels, About photos, Categories, Settings).
+- Dashboard, bandeja de mensajes (filtros por status y tipo, abrir marca read, Reply by email con mailto, Mark replied, Archive, Delete), CRUD de servicios, stats, testimonios (aviso de placeholder), logos (aviso de placeholder), categorías, Reels (§11), About photos (§11) y Settings (todos los campos de site_settings, subida de CV, video de fondo (respaldo del hero + Stats) y poster, foto de about, video intro y su poster). Services incluye el video de preview.
 - Misma regla de revalidación y toasts que el paso 13.
 - tests/e2e/admin-content.spec.ts: abrir un mensaje new lo cambia a read; editar un stat se refleja en la Home.
 Verificación: pnpm test:e2e -- admin-content
