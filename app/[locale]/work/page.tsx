@@ -3,8 +3,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buttonClasses } from "@/components/ui/Button";
 import { CategoryFilter } from "@/components/work/CategoryFilter";
 import { WorkGrid } from "@/components/work/WorkGrid";
-import { Link } from "@/i18n/navigation";
-import { getCategories, getProjects } from "@/lib/queries";
+import { CalButton } from "@/components/ui/CalButton";
+import { getCategories, getProjects, getSettings } from "@/lib/queries";
 
 type WorkProps = {
   params: Promise<{ locale: string }>;
@@ -22,10 +22,11 @@ export default async function WorkPage({ params, searchParams }: WorkProps) {
   setRequestLocale(locale);
   const { category } = await searchParams;
   const slug = Array.isArray(category) ? category[0] : category;
-  const [t, categories, projects] = await Promise.all([
+  const [t, categories, projects, settings] = await Promise.all([
     getTranslations("work"),
     getCategories(),
     slug === "" ? [] : getProjects(slug),
+    getSettings(),
   ]);
 
   return (
@@ -42,9 +43,9 @@ export default async function WorkPage({ params, searchParams }: WorkProps) {
           <p className="py-16 text-center text-xl">{t("empty")}</p>
         )}
         <div className="mt-16 text-center">
-          <Link href="/#contact" className={buttonClasses({ size: "lg" })}>
+          <CalButton calLink={settings?.cal_link} className={buttonClasses({ size: "lg" })}>
             {t("endCta")}
-          </Link>
+          </CalButton>
         </div>
       </div>
     </div>

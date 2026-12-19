@@ -2,9 +2,10 @@ import { useTranslations } from "next-intl";
 import { buttonClasses } from "@/components/ui/Button";
 import { PhoneStack } from "./PhoneStack";
 import type { Reel } from "@/lib/queries";
+import { CalButton } from "@/components/ui/CalButton";
 import { Link } from "@/i18n/navigation";
 
-export function Hero({ reels, videoSrc, posterSrc }: { reels: Reel[]; videoSrc: string; posterSrc: string }) {
+export function Hero({ calLink, reels, videoSrc, posterSrc }: { calLink?: string | null; reels: Reel[]; videoSrc: string; posterSrc: string }) {
   const t = useTranslations();
 
   return (
@@ -19,9 +20,9 @@ export function Hero({ reels, videoSrc, posterSrc }: { reels: Reel[]; videoSrc: 
             <p className="max-w-xl text-lg">{t("hero.subtitle")}</p>
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/#contact" className={buttonClasses({ variant: "primary", size: "lg" })}>
+            <CalButton calLink={calLink} className={buttonClasses({ variant: "primary", size: "lg" })}>
               {t("cta.book")}
-            </Link>
+            </CalButton>
             <Link
               href="/work"
               className={`${buttonClasses({ variant: "secondary", size: "lg" })} border-cream! text-cream! [@media(hover:hover)_and_(pointer:fine)]:hover:bg-cream! [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink! focus-visible:outline-cream!`}

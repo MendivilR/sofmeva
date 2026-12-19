@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -10,6 +10,8 @@ import { SiteHeader } from "@/components/sections/SiteHeader";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
+import { getSettings } from "@/lib/queries";
+import { whatsappHref } from "@/lib/whatsapp";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -31,18 +33,23 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const settings = await getSettings();
+  const t = await getTranslations("contact");
 
   return (
     <html lang={locale} className={fontVariables}>
       <body>
         <NextIntlClientProvider>
           <SkipLink />
-          <SiteHeader />
+          <SiteHeader calLink={settings?.cal_link} />
           <main id="main" tabIndex={-1} className="focus:outline-none">
             {children}
           </main>
           <SiteFooter />
-          <MobileCtaBar />
+          <MobileCtaBar
+            calLink={settings?.cal_link}
+            whatsappHref={whatsappHref(settings?.whatsapp_number, t("waPrefill"))}
+          />
         </NextIntlClientProvider>
         <Analytics />
       </body>

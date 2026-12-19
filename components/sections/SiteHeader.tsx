@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
 import { buttonClasses } from "@/components/ui/Button";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { CalButton } from "@/components/ui/CalButton";
 import { Link } from "@/i18n/navigation";
 
 const NAV = [
@@ -14,7 +15,7 @@ const NAV = [
   { key: "contact", href: "/#contact" },
 ] as const;
 
-export function SiteHeader() {
+export function SiteHeader({ calLink }: { calLink?: string | null }) {
   const t = useTranslations();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -71,9 +72,9 @@ export function SiteHeader() {
         <div className="flex items-center gap-2 md:gap-4">
           <LanguageSwitcher tone={solid ? "light" : "dark"} />
           <span className="hidden md:block">
-            <Link href="/#contact" className={buttonClasses({ variant: "primary", size: "sm" })}>
+            <CalButton calLink={calLink} className={buttonClasses({ variant: "primary", size: "sm" })}>
               {t("cta.book")}
-            </Link>
+            </CalButton>
           </span>
           <button
             type="button"

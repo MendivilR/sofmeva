@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { useEffect, useState } from "react";
 import { Controller, useForm, type FieldErrors, type Resolver } from "react-hook-form";
 import { useTranslations } from "next-intl";
@@ -52,6 +53,7 @@ export function ContactForm({ locale, services }: Props) {
         if (code) setError(key, { type: code });
       }
       if (result.status === "success") {
+        track("form_submit");
         reset({ ...defaults, renderedAt: values.renderedAt, locale, inquiry_type: "project", services: [] });
       }
       setStatus(result.status);

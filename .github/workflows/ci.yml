@@ -62,4 +62,4 @@ jobs:
           echo "NEXT_PUBLIC_SUPABASE_URL=$SUPABASE_TEST_URL" >> "$GITHUB_ENV"
           echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$NEXT_PUBLIC_SUPABASE_ANON_KEY" >> "$GITHUB_ENV"
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:e2e -- home-creative home-hero work-filter case-study
+      - run: pnpm test:e2e -- home-creative home-hero work-filter case-study cta
