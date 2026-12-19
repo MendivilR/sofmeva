@@ -41,5 +41,5 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*", "/((?!(?:admin|api|_next|_vercel)(?:/|$)|.*\\..*).*)"],
+  matcher: ["/admin", "/admin/:path*", "/((?!(?:admin|api|_next|_vercel|opengraph-image)(?:/|$)|.*\\..*).*)"],
 };
