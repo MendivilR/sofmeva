@@ -23,7 +23,7 @@ export function Embed({ url, poster, title }: Props) {
   return (
     <div className={source.provider === "youtube" ? "aspect-video" : "mx-auto aspect-[9/16] max-w-md"}>
       {active ? (
-        <iframe src={source.src} loading="lazy" title={title} allow="fullscreen" className="size-full rounded-card" />
+        <iframe src={source.src} loading="lazy" title={title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" className="size-full rounded-card" />
       ) : (
         <button type="button" onClick={() => setActive(true)}
           aria-label={`${t("playVideo")} — ${title}`}

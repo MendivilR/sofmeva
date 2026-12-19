@@ -70,6 +70,7 @@
     "next": "Next project",
     "back": "Back to all work",
     "cta": "Want results like these?",
+    "pager": "More projects",
     "openImage": "View image",
     "close": "Close",
     "playVideo": "Play video",
@@ -87,20 +88,6 @@
     "empty": "Nothing here yet. Check back soon.",
     "endCta": "Like what you see? Let's make yours.",
     "play": "Play"
-  },
-  "case": {
-    "client": "Client",
-    "year": "Year",
-    "role": "My role",
-    "platforms": "Platforms",
-    "challenge": "The challenge",
-    "approach": "The approach",
-    "results": "The results",
-    "tools": "Tools",
-    "prev": "Previous project",
-    "next": "Next project",
-    "back": "Back to all work",
-    "cta": "Want results like these?"
   },
   "testimonials": {
     "title": "Kind words",

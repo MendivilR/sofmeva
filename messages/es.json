@@ -70,6 +70,7 @@
     "next": "Siguiente proyecto",
     "back": "Volver a todo el trabajo",
     "cta": "¿Quieres resultados así?",
+    "pager": "Más proyectos",
     "openImage": "Ver imagen",
     "close": "Cerrar",
     "playVideo": "Reproducir video",
@@ -87,20 +88,6 @@
     "empty": "Aún no hay nada aquí. Vuelve pronto.",
     "endCta": "¿Te gusta lo que ves? Hagamos el tuyo.",
     "play": "Play"
-  },
-  "case": {
-    "client": "Cliente",
-    "year": "Año",
-    "role": "Mi rol",
-    "platforms": "Plataformas",
-    "challenge": "El reto",
-    "approach": "La estrategia",
-    "results": "Los resultados",
-    "tools": "Herramientas",
-    "prev": "Proyecto anterior",
-    "next": "Siguiente proyecto",
-    "back": "Volver a todo el trabajo",
-    "cta": "¿Quieres resultados así?"
   },
   "testimonials": {
     "title": "Lo que dicen",

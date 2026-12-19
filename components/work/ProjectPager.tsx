@@ -10,7 +10,7 @@ export function ProjectPager({ projects, slug }: { projects: Project[]; slug: st
   const style = "py-3 font-bold underline underline-offset-4 focus-visible:outline-ink";
 
   return (
-    <nav aria-label={t("back")} className="flex flex-wrap justify-between gap-4 border-y border-ink py-4">
+    <nav aria-label={t("pager")} className="flex flex-wrap justify-between gap-4 border-y border-ink py-4">
       {prev && <Link className={style} href={`/work/${prev.slug}`}>{t("prev")}</Link>}
       <Link className={style} href="/work">{t("back")}</Link>
       {next && <Link className={style} href={`/work/${next.slug}`}>{t("next")}</Link>}
