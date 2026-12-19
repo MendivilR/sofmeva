@@ -57,19 +57,6 @@
     "note": "Every project is custom. Let's talk and I'll send you a quote.",
     "heading": "Five ways I can <em>help you grow</em>."
   },
-  "work": {
-    "eyebrow": "Selected work",
-    "title": "Work that gets <em>watched</em>.",
-    "pageTitle": "All work",
-    "pageIntro": "Videos, campaigns, graphics and photos for brands and creators.",
-    "metaTitle": "Work · Sofia Mendivil",
-    "metaDescription": "Selected videos, campaigns, graphics and photography.",
-    "filterLabel": "Filter projects by category",
-    "filterAll": "All",
-    "empty": "Nothing here yet. Check back soon.",
-    "endCta": "Like what you see? Let's make yours.",
-    "play": "Play"
-  },
   "case": {
     "client": "Client",
     "year": "Year",
@@ -82,7 +69,25 @@
     "prev": "Previous project",
     "next": "Next project",
     "back": "Back to all work",
-    "cta": "Want results like these?"
+    "cta": "Want results like these?",
+    "pager": "More projects",
+    "openImage": "View image",
+    "close": "Close",
+    "playVideo": "Play video",
+    "metaTitle": "{title} · Sofia Mendivil"
+  },
+  "work": {
+    "eyebrow": "Selected work",
+    "title": "Work that gets <em>watched</em>.",
+    "pageTitle": "All work",
+    "pageIntro": "Videos, campaigns, graphics and photos for brands and creators.",
+    "metaTitle": "Work · Sofia Mendivil",
+    "metaDescription": "Selected videos, campaigns, graphics and photography.",
+    "filterLabel": "Filter projects by category",
+    "filterAll": "All",
+    "empty": "Nothing here yet. Check back soon.",
+    "endCta": "Like what you see? Let's make yours.",
+    "play": "Play"
   },
   "testimonials": {
     "title": "Kind words",

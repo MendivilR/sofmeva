@@ -57,19 +57,6 @@
     "note": "Cada proyecto es distinto. Hablemos y te envío una cotización.",
     "heading": "Cinco formas de <em>ayudarte a crecer</em>."
   },
-  "work": {
-    "eyebrow": "Trabajo seleccionado",
-    "title": "Trabajo que se <em>ve</em>.",
-    "pageTitle": "Todo el trabajo",
-    "pageIntro": "Videos, campañas, gráficos y fotos para marcas y creadores.",
-    "metaTitle": "Trabajo · Sofia Mendivil",
-    "metaDescription": "Videos, campañas, gráficos y fotografía seleccionados.",
-    "filterLabel": "Filtrar proyectos por categoría",
-    "filterAll": "Todo",
-    "empty": "Aún no hay nada aquí. Vuelve pronto.",
-    "endCta": "¿Te gusta lo que ves? Hagamos el tuyo.",
-    "play": "Play"
-  },
   "case": {
     "client": "Cliente",
     "year": "Año",
@@ -82,7 +69,25 @@
     "prev": "Proyecto anterior",
     "next": "Siguiente proyecto",
     "back": "Volver a todo el trabajo",
-    "cta": "¿Quieres resultados así?"
+    "cta": "¿Quieres resultados así?",
+    "pager": "Más proyectos",
+    "openImage": "Ver imagen",
+    "close": "Cerrar",
+    "playVideo": "Reproducir video",
+    "metaTitle": "{title} · Sofia Mendivil"
+  },
+  "work": {
+    "eyebrow": "Trabajo seleccionado",
+    "title": "Trabajo que se <em>ve</em>.",
+    "pageTitle": "Todo el trabajo",
+    "pageIntro": "Videos, campañas, gráficos y fotos para marcas y creadores.",
+    "metaTitle": "Trabajo · Sofia Mendivil",
+    "metaDescription": "Videos, campañas, gráficos y fotografía seleccionados.",
+    "filterLabel": "Filtrar proyectos por categoría",
+    "filterAll": "Todo",
+    "empty": "Aún no hay nada aquí. Vuelve pronto.",
+    "endCta": "¿Te gusta lo que ves? Hagamos el tuyo.",
+    "play": "Play"
   },
   "testimonials": {
     "title": "Lo que dicen",

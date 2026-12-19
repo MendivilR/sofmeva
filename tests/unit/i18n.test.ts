@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import en from "@/messages/en.json";
 import es from "@/messages/es.json";
@@ -11,6 +12,24 @@ function keys(obj: unknown, prefix = ""): string[] {
 }
 
 describe("i18n messages", () => {
+  it("rejects duplicate keys within each JSON object", () => {
+    for (const file of readdirSync("messages").filter((name) => name.endsWith(".json"))) {
+      const raw = readFileSync("messages/" + file, "utf8");
+      const stack: Set<string>[] = [];
+      // Consume entire strings so braces and escaped quotes in translations are ignored.
+      for (const [token] of raw.matchAll(/[{}]|"(?:\\.|[^"\\])*"(?:\s*:)?/g)) {
+        if (token === "{") stack.push(new Set());
+        else if (token === "}") stack.pop();
+        else if (token.endsWith(":")) {
+          const key: string = JSON.parse(token.slice(0, -1));
+          const current = stack[stack.length - 1]!;
+          expect(current.has(key), file + " repeats key " + key).toBe(false);
+          current.add(key);
+        }
+      }
+    }
+  });
+
   it("en.json and es.json have exactly the same keys", () => {
     expect(keys(es).sort()).toEqual(keys(en).sort());
   });
