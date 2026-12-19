@@ -5,6 +5,7 @@ import { CategoryFilter } from "@/components/work/CategoryFilter";
 import { WorkGrid } from "@/components/work/WorkGrid";
 import { CalButton } from "@/components/ui/CalButton";
 import { getCategories, getProjects, getSettings } from "@/lib/queries";
+import { alternates } from "@/lib/seo";
 
 type WorkProps = {
   params: Promise<{ locale: string }>;
@@ -14,7 +15,11 @@ type WorkProps = {
 export async function generateMetadata({ params }: WorkProps): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "work" });
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    alternates: alternates(locale, "/work"),
+  };
 }
 
 export default async function WorkPage({ params, searchParams }: WorkProps) {

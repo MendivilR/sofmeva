@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
+import { alternates, siteUrl } from "@/lib/seo";
 import { connection } from "next/server";
 import { splitReels } from "@/lib/reels";
 import { ReelsWall } from "@/components/sections/ReelsWall";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { About } from "@/components/sections/About";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { FeaturedWork } from "@/components/sections/FeaturedWork";
@@ -16,7 +18,19 @@ import { getAboutPhotos, getReels, getFeaturedProjects, getLogos, getServices, g
 
 export const revalidate = 3600;
 
-export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+type HomeProps = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: HomeProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "home" });
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    alternates: alternates(locale, "/"),
+  };
+}
+
+export default async function Home({ params }: HomeProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   // Playwright updates site_settings after the production build.
@@ -36,9 +50,47 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const posterSrc = mediaUrl(settings?.hero_poster_path, PLACEHOLDERS.heroPoster)!;
   const videoSrc = mediaUrl(settings?.hero_video_path, PLACEHOLDERS.heroVideo)!;
   const { hero, wall } = splitReels(reels);
+  const url = siteUrl();
+  const personId = url + "/#person";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: "Sofia Mendivil",
+        jobTitle: "Social Media Marketer & Content Creator",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Brooklyn",
+          addressRegion: "NY",
+          addressCountry: "US",
+        },
+        url,
+        sameAs: [
+          settings?.instagram_url,
+          settings?.tiktok_url,
+          settings?.youtube_url,
+          settings?.linkedin_url,
+        ].filter((link) => link != null),
+      },
+      {
+        "@type": "ProfessionalService",
+        name: "Sofia Mendivil",
+        url,
+        areaServed: "US",
+        founder: { "@id": personId },
+        knowsLanguage: ["en", "es"],
+      },
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <Hero calLink={settings?.cal_link} reels={hero} posterSrc={posterSrc} videoSrc={videoSrc} />
       <ServicesMarquee />
       <ReelsWall reels={wall} />

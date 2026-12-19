@@ -11,12 +11,14 @@ import { SkipLink } from "@/components/ui/SkipLink";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
 import { getSettings } from "@/lib/queries";
+import { siteUrl } from "@/lib/seo";
 import { whatsappHref } from "@/lib/whatsapp";
 import "../globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: "Sofia Mendivil",
-  description: "Content creator, social media marketer and photographer.",
+  openGraph: { siteName: "Sofia Mendivil", type: "website" },
 };
 
 export function generateStaticParams() {
