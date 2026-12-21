@@ -23,6 +23,10 @@ Marca cada casilla cuando se confirme en producción.
 1. Agrega `sofmeva.com` (producción).
 2. Agrega `www.sofmeva.com` con **Redirect to** `sofmeva.com`, código **308** (o 301).
 
+> Vercel suele marcar `www` como principal y redirigir el apex a `www`. Si `sofmeva.com` aparece con
+> "Redirect to www.sofmeva.com", edítalo para quitar la redirección y conectarlo a Production; el principal es el apex.
+> Deja la casilla de Dominio de §1 sin marcar hasta que la verificación de abajo salga con 0.
+
 **En Namecheap** → Hosting → cPanel → **Zone Editor** → `sofmeva.com` → Manage:
 
 | Tipo  | Nombre | Valor                  | Acción |
@@ -54,6 +58,7 @@ curl -sfI https://sofmeva.com && curl -sI https://www.sofmeva.com | grep -qE "30
    - **Site URL**: `https://sofmeva.com`
    - **Redirect URLs**: `https://sofmeva.com/admin/login*` (lo usa "olvidé mi contraseña").
 4. Sofia entra en `https://sofmeva.com/admin/login` y cambia la contraseña con "olvidé mi contraseña".
+   El reset solo funciona desde producción: en una preview, `redirectTo` usa el origin de la preview y Supabase lo rechaza.
 
 ## 4. Resend (Rudo)
 
@@ -92,7 +97,8 @@ Se carga todo desde `/admin`:
 
 ## 7. Después de lanzar
 
-- [ ] Repetir Lighthouse móvil sobre producción y anotar puntajes (pendiente del paso 16):
+- [x] Repetir Lighthouse móvil sobre producción y anotar puntajes (pendiente del paso 16).
+  2026-12-21, Lighthouse 13.9.1 móvil sobre `https://www.sofmeva.com`: **Performance 96 · Accessibility 100**.
 
   ```bash
   pnpm dlx @lhci/cli@0.18.0 autorun --collect.url=https://sofmeva.com
