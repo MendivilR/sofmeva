@@ -106,7 +106,7 @@ export default async function Home({ params }: HomeProps) {
       <StatsBand videoSrc={videoSrc} posterSrc={posterSrc} stats={stats} />
       <ServicesList services={services} />
       <FeaturedWork projects={featured} />
-      {testimonials.length ? <Testimonials testimonials={testimonials} /> : <section id="testimonials" />}
+      {testimonials.length ? <Testimonials testimonials={testimonials} /> : <section id="testimonials" hidden />}
       <ContactSection settings={settings} services={services} />
     </>
   );
