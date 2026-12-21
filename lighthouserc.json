@@ -1,8 +1,7 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "pnpm start",
-      "url": ["http://localhost:3000/"],
+      "url": ["https://sofmeva.com/", "https://sofmeva.com/es"],
       "numberOfRuns": 3
     },
     "assert": {
