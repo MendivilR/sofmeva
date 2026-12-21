@@ -1,3 +1,5 @@
+import { routing } from "@/i18n/routing";
+
 export const defaultOgImage = {
   url: "/opengraph-image",
   width: 1200,
@@ -21,8 +23,8 @@ export function siteUrl() {
 }
 
 export function localizedPath(locale: string, path: string) {
-  if (locale !== "es") return path;
-  return path === "/" ? "/es" : "/es" + path;
+  if (locale === routing.defaultLocale) return path;
+  return path === "/" ? "/" + locale : "/" + locale + path;
 }
 
 export function alternates(locale: string, path: string) {
