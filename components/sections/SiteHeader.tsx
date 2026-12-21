@@ -1,6 +1,7 @@
 "use client";
 
 import { clsx } from "clsx";
+import NextLink from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
 import { buttonClasses } from "@/components/ui/Button";
@@ -46,13 +47,14 @@ export function SiteHeader({ calLink }: { calLink?: string | null }) {
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 md:h-20 md:px-8">
-        <Link
-          href="/"
-          aria-label={t("nav.home")}
+        <NextLink
+          href="/admin/login"
+          prefetch={false}
+          aria-label={t("nav.admin")}
           className="font-display text-xl leading-none md:text-2xl focus-visible:outline-3 focus-visible:outline-offset-3"
         >
           Sofia Mendivil
-        </Link>
+        </NextLink>
 
         <nav aria-label={t("nav.label")} className="hidden md:block">
           <ul className="flex items-center gap-8">
