@@ -11,7 +11,7 @@ Marca cada casilla cuando se confirme en producción.
 - [x] **Vercel**: proyecto `sofmeva` importado, framework Next.js, Node 24.x, variables de Production cargadas.
 - [x] **Vercel**: deploy de `main` en verde tras el Redeploy.
 - [ ] **Vercel**: variables también en Preview (para que las previews de PR tengan datos).
-- [ ] **Dominio**: `sofmeva.com` y `www.sofmeva.com` agregados en Vercel; DNS en Namecheap (ver §2); `www` redirige al apex.
+- [x] **Dominio**: `sofmeva.com` y `www.sofmeva.com` agregados en Vercel; DNS en Namecheap (ver §2); `www` redirige al apex.
 - [ ] **Resend**: dominio `sofmeva.com` verificado (ver §4).
 - [ ] **Cal.com**: evento creado y link pegado en Settings del admin (ver §5).
 - [x] **Previews** automáticas por PR y producción al hacer merge a `main`.
@@ -38,6 +38,7 @@ Marca cada casilla cuando se confirme en producción.
 - Si hay registros `AAAA` en `@` o `www`, bórralos: dirigen el tráfico IPv6 al hosting viejo.
 - Si Vercel pide un `TXT _vercel` de verificación, agrégalo tal cual.
 - Propagación: de minutos a pocas horas. Vercel emite el certificado HTTPS solo.
+- Verificado el 2026-12-21: `sofmeva.com` → 200, `www.sofmeva.com` → 308 a `https://sofmeva.com/`, comando de abajo sale con 0.
 
 **Verificación del paso 17:**
 
@@ -98,7 +99,7 @@ Se carga todo desde `/admin`:
 ## 7. Después de lanzar
 
 - [x] Repetir Lighthouse móvil sobre producción y anotar puntajes (pendiente del paso 16).
-  2026-12-21, Lighthouse 13.9.1 móvil sobre `https://www.sofmeva.com`: **Performance 96 · Accessibility 100**.
+  2026-12-21, Lighthouse 13.9.1 móvil sobre `https://sofmeva.com`: **Performance 91 · Accessibility 100**.
 
   ```bash
   pnpm dlx @lhci/cli@0.18.0 autorun --collect.url=https://sofmeva.com
